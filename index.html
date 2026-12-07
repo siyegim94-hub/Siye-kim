@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0E1B33">
+<title>소득정산 조정 신청 가이드 | 건강보험료 조정 계산</title>
+<meta name="description" content="건강보험료 소득정산 조정을 신청했을 때와 하지 않았을 때의 정산 후 총부담을 나란히 비교합니다. 2025~2027년 요율, 지역가입자·직장 보수외소득, 6종 소득 통합 계산.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://siyegim94-hub.github.io/Siye-kim/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="생활 계산기">
+<meta property="og:title" content="소득정산 조정 신청 가이드">
+<meta property="og:description" content="소득정산 조정 신청 시 정산 후 총부담이 얼마나 달라지는지 바로 계산해 보세요.">
+<meta property="og:url" content="https://siyegim94-hub.github.io/Siye-kim/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c5fd6'/%3E%3Ctext x='32' y='44' font-size='34' font-family='-apple-system,sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%E1%84%80%3C/text%3E%3C/svg%3E">
+<style>
+/* ============ tokens ============ */
+:root{
+  color-scheme:light dark;
+  --bg:#F8FAFC; --bg-soft:#F1F5F9; --card:#FFFFFF;
+  --line:#E2E8F0; --line-strong:#CBD5E1;
+  --ink:#0F172A; --ink-2:#334155; --muted:#64748B;
+  --brand:#1E40AF; --brand-soft:#EFF4FF; --brand-line:#C7D6F8;
+  --solid:#1D4ED8;
+  --down:#1D4ED8; --down-soft:#EDF3FE; --down-line:#C9D9F8;
+  --up:#B42318; --up-soft:#FEF3F2; --up-line:#F6D2CD;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 26px -16px rgba(15,23,42,.2);
+  --band:#0E1B33; --band-text:#F3F7FF; --band-muted:#A7B7D6; --band-line:rgba(255,255,255,.12);
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0A1220; --bg-soft:#121D2F; --card:#0F1A2A;
+    --line:#1E2C42; --line-strong:#31435E;
+    --ink:#E9EFF9; --ink-2:#C7D3E4; --muted:#8FA1B9;
+    --brand:#9DBAFF; --brand-soft:#152540; --brand-line:#2A4368;
+    --solid:#2B5AD6;
+    --down:#8FB4FF; --down-soft:#14243D; --down-line:#2A4066;
+    --up:#FF8E7E; --up-soft:#2B1917; --up-line:#5A2E29;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 30px -18px rgba(0,0,0,.75);
+  }
+}
+
+/* ============ base ============ */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.55; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+  padding-bottom:calc(24px + env(safe-area-inset-bottom));
+}
+h1,h2,h3,p,ol,ul{margin:0}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2.5px solid var(--brand-2);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ============ header band ============ */
+.band{
+  background:
+    radial-gradient(120% 150% at 88% -30%, #1E3A72 0%, rgba(30,58,114,0) 62%),
+    linear-gradient(180deg,#0E1B33 0%,#0B1528 100%);
+  color:var(--band-text);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.band-in{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,32px) clamp(16px,4vw,32px) clamp(18px,2.6vw,26px)}
+.eyebrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--band-muted)}
+.eyebrow svg{width:15px;height:15px;opacity:.9;flex:none}
+.eyebrow .chip{font-size:10.5px;letter-spacing:.02em;color:var(--band-text);border:1px solid var(--band-line);border-radius:999px;padding:2px 8px;background:rgba(255,255,255,.06)}
+.band h1{font-size:clamp(24px,3.3vw,34px);font-weight:800;letter-spacing:-.035em;line-height:1.18;margin:10px 0 8px}
+.lead{font-size:13px;line-height:1.65;color:var(--band-muted);max-width:64ch;margin:0 0 18px}
+
+/* ============ controls ============ */
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grp{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.055);border:1px solid var(--band-line);border-radius:12px;padding:4px 5px 4px 11px}
+.grp>span{font-size:11px;font-weight:600;color:var(--band-muted);white-space:nowrap}
+.seg{display:flex;gap:2px}
+.seg button{
+  border:0;background:transparent;color:var(--band-text);font-size:12.5px;font-weight:600;
+  padding:6px 11px;border-radius:9px;min-height:32px;transition:background .15s,color .15s;white-space:nowrap;
+}
+.seg button:hover{background:rgba(255,255,255,.1)}
+.seg button[aria-pressed="true"]{background:#fff;color:#0E1B33}
+.btn-reset{
+  margin-left:auto;border:1px solid var(--band-line);background:rgba(255,255,255,.04);color:var(--band-text);
+  border-radius:10px;padding:8px 13px;font-size:12.5px;font-weight:600;min-height:38px;transition:background .15s;
+}
+.btn-reset:hover{background:rgba(255,255,255,.12)}
+.confirm{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between;
+  margin-top:10px;padding:12px 14px;border-radius:12px;
+  background:var(--card);color:var(--ink);border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 12px 30px -18px rgba(0,0,0,.6);
+}
+.confirm p{font-size:12.5px;color:var(--ink-2);line-height:1.55;max-width:52ch}
+.cf-btns{display:flex;gap:7px;flex:none}
+.cf-btns button{border-radius:9px;padding:8px 14px;font-size:12.5px;font-weight:700;min-height:36px}
+.cf-yes{border:0;background:var(--solid);color:#fff}
+.cf-no{border:1px solid var(--line);background:var(--card);color:var(--ink-2)}
+
+/* ============ mobile sticky summary ============ */
+.mobar{display:none}
+@media (max-width:959px){
+  .mobar{
+    display:flex;position:sticky;top:0;z-index:30;align-items:center;gap:9px;
+    padding:9px clamp(16px,4vw,32px);
+    background:var(--card);border-bottom:1px solid var(--line);
+    box-shadow:0 6px 18px -14px rgba(15,23,42,.5);
+  }
+  .mobar-l{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .mobar-l span{font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+  .mobar-l b{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .mobar-l b[data-sign="neg"]{color:var(--down)}
+  .mobar-l b[data-sign="pos"]{color:var(--up)}
+  .mpill{margin-left:auto;font-size:10.5px;font-weight:700;border-radius:999px;padding:3px 8px;border:1px solid var(--line);color:var(--muted)}
+  .mpill[data-sign="neg"]{color:var(--down);background:var(--down-soft);border-color:var(--down-line)}
+  .mpill[data-sign="pos"]{color:var(--up);background:var(--up-soft);border-color:var(--up-line)}
+  .mjump{font-size:11.5px;font-weight:700;color:var(--brand);text-decoration:none;border-bottom:1px solid var(--brand-line);padding-bottom:1px;white-space:nowrap}
+}
+
+/* ============ layout ============ */
+.main{max-width:1240px;margin:0 auto;padding:clamp(16px,2.6vw,26px) clamp(16px,4vw,32px) 0}
+.col-in{min-width:0}
+@media (min-width:960px){
+  .main{display:grid;grid-template-columns:minmax(0,1fr) 412px;grid-template-areas:"input result" "notes result";align-items:start;gap:22px 24px}
+  .col-in{grid-area:input}
+  .result{grid-area:result}
+  .notes{grid-area:notes}
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:clamp(15px,2.2vw,20px);margin-bottom:12px;box-shadow:var(--shadow);
+}
+.step{display:flex;align-items:center;gap:8px}
+.step .n{
+  width:21px;height:21px;flex:none;border-radius:7px;background:var(--brand-soft);border:1px solid var(--brand-line);
+  color:var(--brand);font-size:11.5px;font-weight:800;display:grid;place-items:center;
+}
+.step h2,.step .h2{font-size:16px;font-weight:700;letter-spacing:-.025em;line-height:1.3}
+.unit{
+  margin-left:auto;font-size:11px;font-weight:600;color:var(--muted);
+  border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap;
+}
+.hint{font-size:12px;line-height:1.6;color:var(--muted);margin:8px 0 13px}
+
+/* ============ month picker ============ */
+.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.mo{
+  border:1px solid var(--line);background:var(--card);border-radius:9px;
+  min-height:50px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.mo b{font-size:13px;font-weight:700;line-height:1.2}
+.mo small{font-size:9.5px;font-weight:600;color:var(--muted);white-space:nowrap;letter-spacing:-.03em}
+.mo:hover{border-color:var(--line-strong)}
+.mo[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand-line);color:var(--brand)}
+.mo[aria-pressed="true"] b{color:var(--brand)}
+.mo[aria-pressed="true"] small{color:var(--brand);opacity:.75}
+.mo.pend{box-shadow:inset 0 0 0 2px var(--solid)}
+.range{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:11px;font-size:12.5px;color:var(--ink-2)}
+.range b{font-weight:700;color:var(--ink);white-space:nowrap}
+.range .cnt{
+  font-size:11px;font-weight:700;color:var(--brand);background:var(--brand-soft);
+  border:1px solid var(--brand-line);border-radius:999px;padding:1.5px 8px;white-space:nowrap;
+}
+.chk{
+  display:flex;align-items:center;gap:9px;margin-top:11px;padding:9px 11px;
+  border:1px solid var(--line);border-radius:10px;background:var(--bg-soft);
+  font-size:12px;font-weight:600;color:var(--ink-2);min-height:42px;cursor:pointer;
+}
+.chk input{
+  appearance:none;-webkit-appearance:none;margin:0;flex:none;width:17px;height:17px;
+  border:1.5px solid var(--line-strong);border-radius:5px;background:var(--card);position:relative;cursor:pointer;
+}
+.chk input:checked{background:var(--solid);border-color:var(--solid)}
+.chk input:checked::after{content:"";position:absolute;left:4.5px;top:1px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+/* ============ income grid ============ */
+.inc{--cols:4}
+.inc.three{--cols:3}
+.ihead,.irow{display:grid;grid-template-columns:78px repeat(var(--cols),minmax(0,1fr));gap:6px;align-items:center}
+.ihead{padding-bottom:7px;border-bottom:1px solid var(--line)}
+.ihead>span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ihead .y{font-size:11px;font-weight:700;color:var(--ink-2);white-space:nowrap;line-height:1.3}
+.ihead .s{font-size:9.5px;font-weight:500;color:var(--muted);white-space:nowrap;line-height:1.3}
+.ihead .c-ex .y{color:var(--brand)}
+.ihead .c-nx .y{color:var(--ink-2)}
+.irow{padding:6px 0;border-bottom:1px solid var(--line)}
+.irow:last-child{border-bottom:0}
+.irow .k{font-size:12px;font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f{display:block;min-width:0}
+.lab{display:none;font-size:9px;font-weight:600;color:var(--muted);white-space:nowrap;margin-bottom:3px;line-height:1.2}
+.f input{
+  -webkit-appearance:none;appearance:none;
+  width:100%;border:1px solid var(--line);background:var(--card);border-radius:8px;
+  padding:7px 8px;text-align:right;font-size:13px;font-weight:600;min-height:36px;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+.f input::placeholder{color:var(--line-strong);font-weight:500}
+.f input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px var(--brand-soft)}
+.f.ex input{background:var(--brand-soft);border-color:var(--brand-line)}
+.f.ex input:focus{background:var(--card)}
+.ev{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)}
+.ev .t{font-size:10px;font-weight:700;letter-spacing:.05em;color:var(--muted);margin-right:2px}
+.ev .c{
+  font-size:11px;font-weight:600;color:var(--ink-2);background:var(--bg-soft);
+  border:1px solid var(--line);border-radius:7px;padding:2px 7px;white-space:nowrap;
+}
+.ev .c.hi{color:var(--brand);background:var(--brand-soft);border-color:var(--brand-line)}
+
+/* ============ rates ============ */
+.rates{padding-bottom:14px}
+.rates summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;min-height:26px}
+.rates summary::-webkit-details-marker{display:none}
+.rates .tg{
+  margin-left:auto;font-size:11px;font-weight:700;color:var(--brand);background:var(--brand-soft);
+  border:1px solid var(--brand-line);border-radius:999px;padding:2px 9px;white-space:nowrap;
+}
+.rates .tg::after{content:"보기"}
+.rates[open] .tg::after{content:"숨기기"}
+.rates[open] summary{margin-bottom:2px}
+.rhead,.rrow{display:grid;grid-template-columns:62px repeat(3,minmax(0,1fr));gap:6px;align-items:center}
+.rhead{padding-bottom:7px;border-bottom:1px solid var(--line)}
+.rhead span{font-size:9.5px;font-weight:600;color:var(--muted);white-space:nowrap;line-height:1.3}
+.rhead span:first-child{font-size:10px}
+.rrow{padding:6px 0;border-bottom:1px solid var(--line)}
+.rrow:last-child{border-bottom:0}
+.rrow .k{font-size:12px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.rrow .k em{font-style:normal;font-size:9.5px;font-weight:600;color:var(--muted);display:block;line-height:1.3}
+
+/* ============ result panel ============ */
+.result{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:clamp(16px,2.2vw,20px);box-shadow:var(--shadow);scroll-margin-top:62px;
+}
+.vlab{font-size:11px;font-weight:600;letter-spacing:.01em;color:var(--muted);line-height:1.45}
+.vline{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:5px}
+.vnum{font-size:clamp(25px,3.4vw,31px);font-weight:800;letter-spacing:-.035em;line-height:1.12;white-space:nowrap}
+.vnum[data-sign="neg"]{color:var(--down)}
+.vnum[data-sign="pos"]{color:var(--up)}
+.pill{font-size:10.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;border:1px solid var(--line);color:var(--muted)}
+.pill[data-sign="neg"]{color:var(--down);background:var(--down-soft);border-color:var(--down-line)}
+.pill[data-sign="pos"]{color:var(--up);background:var(--up-soft);border-color:var(--up-line)}
+.why{font-size:12.5px;line-height:1.62;color:var(--ink-2);margin-top:9px}
+.vnote{font-size:11px;line-height:1.6;color:var(--muted);margin-top:5px}
+.disc{font-size:10.5px;line-height:1.6;color:var(--muted);margin-top:11px;padding-top:11px;border-top:1px solid var(--line)}
+
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:13px 0 0}
+.kpi>div{background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;padding:8px 10px;min-width:0}
+.kpi .kl{display:block;font-size:10.5px;font-weight:700;color:var(--ink-2);line-height:1.35}
+.kpi .ks{display:block;font-size:9.5px;font-weight:500;color:var(--muted);line-height:1.35;margin-top:1px}
+.kpi b{display:block;font-size:14px;font-weight:700;letter-spacing:-.02em;margin-top:3px;white-space:nowrap}
+.kpi b[data-sign="neg"]{color:var(--down)}
+.kpi b[data-sign="pos"]{color:var(--up)}
+
+.warn{
+  margin-top:12px;padding:10px 12px;border-radius:11px;
+  background:var(--up-soft);border:1px solid var(--up-line);
+  font-size:11.5px;line-height:1.65;color:var(--ink-2);
+}
+.warn .wtag{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.04em;color:var(--up);border:1px solid var(--up-line);border-radius:5px;padding:0 5px;margin-right:5px;vertical-align:1px}
+.warn b{color:var(--up);font-weight:700}
+
+.bars{display:grid;gap:8px;margin-top:13px}
+.bar .t{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}
+.bar .t b{font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+.bar .tr{height:8px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--line);margin-top:4px;overflow:hidden}
+.bar .fi{height:100%;border-radius:999px;background:var(--line-strong);transition:width .35s ease}
+.bar.on .fi{background:var(--solid)}
+
+.tl{display:flex;align-items:center;gap:5px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+.tl .tl-i{display:flex;flex-direction:column;gap:0;min-width:0;flex:1}
+.tl .tl-i span{font-size:9.5px;font-weight:600;color:var(--muted);white-space:nowrap;letter-spacing:-.02em}
+.tl .tl-i b{font-size:11px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.tl i{font-style:normal;color:var(--line-strong);font-size:10px;flex:none}
+
+.wi{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.wi h3{font-size:13px;font-weight:700;letter-spacing:-.02em}
+.legend{display:flex;flex-wrap:wrap;gap:3px 12px;margin:0 0 7px}
+.legend .lg{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;color:var(--muted);white-space:nowrap}
+.legend .lg i{width:7px;height:7px;border-radius:2px;background:var(--down);flex:none}
+.legend .lg.u i{background:var(--up)}
+.fig{position:relative;height:204px;margin:0 0 2px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+.sc{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:4px}
+.sc th{font-size:9.5px;font-weight:600;color:var(--muted);text-align:right;padding:0 2px 5px;border-bottom:1px solid var(--line);white-space:nowrap}
+.sc th:first-child,.sc td:first-child{text-align:left}
+.sc td{padding:6px 2px;border-bottom:1px solid var(--line);text-align:right;font-size:11.5px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.sc tr:last-child td{border-bottom:0}
+.sc td:first-child{font-weight:700;color:var(--ink)}
+.sc .sub{display:block;font-size:9px;font-weight:500;color:var(--muted);letter-spacing:-.02em;margin-top:1px}
+.sc td[data-sign="neg"]{color:var(--down)}
+.sc td[data-sign="pos"]{color:var(--up)}
+.sc .cmp{font-size:10px;font-weight:700}
+.sc tr.me td{background:var(--brand-soft)}
+.sc tr.me td:first-child{border-radius:8px 0 0 8px}
+.sc tr.me td:last-child{border-radius:0 8px 8px 0}
+
+.copy{
+  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:14px;
+  background:var(--solid);color:#fff;border:0;border-radius:11px;padding:12px;
+  font-size:13px;font-weight:700;min-height:46px;letter-spacing:-.01em;transition:filter .15s;
+}
+.copy:hover{filter:brightness(1.06)}
+.copy:active{transform:translateY(1px)}
+.copy svg{width:15px;height:15px;flex:none}
+
+/* ============ notes ============ */
+.notes{padding:0;min-width:0}
+.notes .card{margin-bottom:0}
+.notes h2{font-size:15px;font-weight:700;letter-spacing:-.02em}
+.notes ol{list-style:none;counter-reset:n;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.notes li{counter-increment:n;position:relative;padding-left:25px;font-size:12px;line-height:1.65;color:var(--ink-2)}
+.notes li::before{
+  content:counter(n);position:absolute;left:0;top:2px;width:17px;height:17px;border-radius:5px;
+  background:var(--bg-soft);border:1px solid var(--line);color:var(--muted);
+  font-size:9.5px;font-weight:700;display:grid;place-items:center;
+}
+.notes li b{color:var(--ink);font-weight:700}
+.basis{margin-top:13px;padding:11px 13px;background:var(--bg-soft);border:1px solid var(--line);border-radius:11px}
+.basis b{display:block;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--ink-2);margin-bottom:5px}
+.basis p{font-size:10.5px;line-height:1.75;color:var(--muted)}
+
+/* ============ toast & sheet ============ */
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:60;
+  transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  max-width:calc(100% - 32px);padding:10px 16px;border-radius:11px;
+  background:#0E1B33;color:#fff;font-size:12px;font-weight:600;text-align:center;
+  box-shadow:0 14px 34px -14px rgba(0,0,0,.6);
+  transition:opacity .2s ease,transform .2s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,15,28,.5)}
+.sheet-in{
+  width:100%;max-height:84vh;display:flex;flex-direction:column;gap:9px;
+  background:var(--card);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);
+}
+.sheet-h{display:flex;align-items:center;gap:10px}
+.sheet-h b{font-size:13.5px;font-weight:700}
+.sheet-x{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:8px;padding:5px 11px;font-size:11.5px;font-weight:700}
+.sheet-p{font-size:11px;line-height:1.6;color:var(--muted)}
+.sheet textarea{
+  flex:1;min-height:190px;width:100%;resize:none;border:1px solid var(--line);border-radius:10px;
+  padding:10px;background:var(--bg-soft);color:var(--ink);font-size:11px;line-height:1.7;
+}
+@media (min-width:620px){
+  .sheet{align-items:center}
+  .sheet-in{max-width:560px;border-radius:16px;padding:18px}
+}
+
+/* ============ small screens ============ */
+@media (max-width:599px){
+  .ihead{display:none}
+  .irow{grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:6px;padding:9px 0}
+  .irow .k{grid-column:1/-1;font-size:11.5px;margin-bottom:1px}
+  .lab{display:block}
+  .f input{min-height:38px;font-size:16px;padding:7px 6px}
+  .rrow .f input{font-size:16px}
+  .rhead{display:none}
+  .rrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:9px 0}
+  .rrow .k{grid-column:1/-1;margin-bottom:1px}
+  .kpi b{font-size:13.5px}
+  .vnum{font-size:26px}
+  .fig{height:188px}
+}
+@media (max-width:359px){
+  .irow,.inc.three .irow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:379px){
+  .kpi{grid-template-columns:minmax(0,1fr)}
+  .kpi>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px}
+  .kpi b{margin-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="band-in">
+    <div class="eyebrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3.1-6.8"/><path d="M21 3.5V9h-5.5"/></svg>
+      <span>건강보험료 · 소득정산</span>
+      <span class="chip">상담용 추정 계산</span>
+    </div>
+    <h1>소득정산 조정 신청 가이드</h1>
+    <p class="lead">보험료 조정은 지금 보험료를 올해 예상 소득에 맞춰 내고, 다음 해 11월에 확정소득으로 정산하는 제도입니다. 신청했을 때와 하지 않았을 때의 정산 후 총부담을 나란히 비교합니다.</p>
+    <div class="ctl">
+      <div class="grp"><span>신청 연도</span><div class="seg" id="yseg" role="group" aria-label="신청 연도"></div></div>
+      <div class="grp"><span>가입자 구분</span><div class="seg" role="group" aria-label="가입자 구분">
+        <button type="button" id="t-reg">지역가입자</button><button type="button" id="t-emp">직장 보수외소득</button>
+      </div></div>
+      <button type="button" class="btn-reset" id="reset" aria-expanded="false" aria-controls="rstBox">새 상담</button>
+    </div>
+    <div class="confirm" id="rstBox" hidden>
+      <p>입력한 소득을 모두 비우고 조정 기간을 1~12월로 되돌립니다. 연도·가입자 구분·요율은 그대로 둡니다.</p>
+      <div class="cf-btns"><button type="button" class="cf-yes" id="rstYes">비우기</button><button type="button" class="cf-no" id="rstNo">취소</button></div>
+    </div>
+  </div>
+</header>
+
+<div class="mobar" id="mobar">
+  <div class="mobar-l"><span>정산 후 총부담 차이</span><b id="mNum">—</b></div>
+  <span class="mpill" id="mPill">계산 중</span>
+  <a class="mjump" href="#res">내역 보기</a>
+</div>
+
+<main class="main">
+  <div class="col-in">
+    <section class="card">
+      <div class="step"><span class="n">1</span><h2>조정 적용 기간</h2></div>
+      <p class="hint" id="mhint"></p>
+      <div class="months" id="mbar" role="group" aria-label="조정 적용 월"></div>
+      <div class="range" id="rangeTxt"></div>
+      <label class="chk" for="ext"><input type="checkbox" id="ext"><span id="extL"></span></label>
+    </section>
+
+    <section class="card">
+      <div class="step"><span class="n">2</span><h2>소득</h2><span class="unit">만원</span></div>
+      <p class="hint" id="ihint"></p>
+      <div class="inc four" id="it"></div>
+      <div class="ev" id="ev"></div>
+    </section>
+
+    <details class="card rates">
+      <summary class="step"><span class="n">3</span><span class="h2">요율</span><span class="tg"></span></summary>
+      <p class="hint">공단 고시 요율이 들어 있습니다. 아직 확정되지 않은 연도는 직전 연도 값으로 가정했으니, 고시가 나오면 고쳐 주세요.</p>
+      <div id="rt"></div>
+    </details>
+  </div>
+
+  <aside class="result" id="res">
+    <div aria-live="polite">
+      <p class="vlab">신청했을 때의 정산 후 총부담 <span style="color:var(--line-strong)">·</span> 신청하지 않았을 때와 비교</p>
+      <div class="vline"><b class="vnum" id="vNum">—</b><span class="pill" id="vPill"></span></div>
+      <p class="why" id="why"></p>
+      <p class="vnote" id="vnote" hidden></p>
+    </div>
+    <p class="disc">입력한 소득으로 계산한 참고 금액입니다. 실제 고지액은 확정소득과 부과 기준에 따라 달라질 수 있으며, 신청 여부는 본인이 판단하시면 됩니다.</p>
+
+    <div class="kpi">
+      <div><span class="kl">월 보험료 변화</span><span class="ks">조정 기간 평균</span><b id="k1">0원</b></div>
+      <div><span class="kl" id="k2L"></span><span class="ks" id="k2S"></span><b id="k2">0원</b></div>
+      <div id="k2bW"><span class="kl" id="k2bL"></span><span class="ks" id="k2bS"></span><b id="k2b">0원</b></div>
+      <div><span class="kl">정산 후 총부담 차이</span><span class="ks">신청하지 않았을 때 대비</span><b id="k3">0원</b></div>
+    </div>
+
+    <p class="warn" id="warn"></p>
+
+    <div class="bars">
+      <div class="bar"><div class="t"><span>신청하지 않았을 때</span><b id="nT"></b></div><div class="tr"><div class="fi" id="nB"></div></div></div>
+      <div class="bar on"><div class="t"><span>신청했을 때 (정산 후 총액)</span><b id="aT"></b></div><div class="tr"><div class="fi" id="aB"></div></div></div>
+    </div>
+
+    <div class="tl" id="tl" role="group" aria-label="정산 일정"></div>
+
+    <div class="wi" id="wi">
+      <h3>실제 소득이 예상과 다르면?</h3>
+      <p class="hint" id="fhint"></p>
+      <div class="legend" aria-hidden="true"><span class="lg d"><i></i>0선 아래 · 부담 감소</span><span class="lg u"><i></i>0선 위 · 부담 증가</span></div>
+      <div class="fig"><svg id="sv" role="img" aria-label="실제 소득에 따른 정산 후 총부담 차이"></svg></div>
+      <table class="sc">
+        <colgroup><col style="width:34%"><col style="width:23%"><col style="width:26%"><col style="width:17%"></colgroup>
+        <thead><tr><th>실제 소득</th><th>정산 합계</th><th>총부담 차이</th><th>비교</th></tr></thead>
+        <tbody id="sc"></tbody>
+      </table>
+    </div>
+
+    <button type="button" class="copy" id="copy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5.5 15V5.5A2.5 2.5 0 0 1 8 3h7"/></svg>
+      <span>민원인 안내문 복사</span>
+    </button>
+  </aside>
+
+<section class="notes">
+  <div class="card">
+    <h2>소득정산 신청 전에 꼭 확인하세요</h2>
+    <ol>
+      <li>조정은 보험료를 깎아 주는 제도가 아니라, <b>올해 소득에 맞춰 미리 내는</b> 제도입니다. 다음 해 11월 국세청 확정소득으로 다시 계산해 차액을 추가로 부과하거나 돌려줍니다.</li>
+      <li>조정이 다음 해까지 이어지면, 다음 해분은 다음 해 소득으로 계산해 <b>그다음 해 11월에 따로 정산</b>합니다. 올해분에서 환급이 나와도 다음 해 소득이 다시 늘면 다음 해분은 추가로 부과될 수 있습니다. 소득이 회복되면 그 시점에 조정을 다시 신청해 미리 맞춰 내는 편이 좋습니다.</li>
+      <li>정산 후 총부담이 줄어드는 것은 소득이 실제로 줄어든 경우입니다. 확정소득이 예상보다 많으면 그 차이만큼 나중에 한꺼번에 부과됩니다.</li>
+      <li>한 종류 소득만 조정해도 정산은 사업·근로·이자·배당·연금·기타 <b>6종 소득을 모두 합산</b>해 이루어집니다.</li>
+      <li>신청 취소는 신청일로부터 90일 이내에만 가능하고, 정산 보험료가 부과된 뒤에는 취소할 수 없습니다. 조정과 정산 중 한쪽만 취소할 수도 없습니다.</li>
+      <li>2025년부터는 소득이 늘어난 경우에도 조정을 신청할 수 있습니다. 정산 보험료는 <b>최대 12회까지</b> 분할납부를 신청할 수 있습니다.</li>
+      <li>재산보험료는 조정·정산과 관계가 없습니다.</li>
+    </ol>
+    <div class="basis">
+      <b>계산 기준</b>
+      <p>지역가입자 소득보험료 = 평가소득 ÷ 12 × 건보료율(연 평가소득 336만원 이하는 월 하한액 적용). 직장 보수외소득 = (평가소득 − 2,000만원) ÷ 12 × 건보료율. 평가소득은 사업·이자·배당·기타소득 100%, 근로·연금소득 50%로 잡고, 이자·배당 합계가 1,000만원 이하면 빼고 계산합니다. 조정하지 않으면 1~10월은 전전년, 11월~다음 해 10월은 전년 소득, 다음 해 11~12월은 올해 확정소득으로 부과되는 것으로 보았습니다. 조정 기간 중 올해분은 올해 소득으로 다음 해 11월에, 다음 해분은 다음 해 소득으로 그다음 해 11월에 정산하는 것으로 나누어 계산했습니다. 장기요양보험료는 건보료에 대한 비율로 더하고, 월 보험료는 10원 미만을 버립니다. 재산보험료·경감·상한액·세대원 소득 합산은 반영하지 않은 추정치입니다. 실제 결정은 공단 부과 시스템 조회 결과를 기준으로 안내하세요. 입력값은 저장되지 않으며, 창을 닫거나 '새 상담'을 누르면 사라집니다. 처음 화면의 숫자는 예시입니다.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer style="max-width:1240px;margin:0 auto;padding:10px clamp(16px,4vw,32px) 30px;font-size:12px;line-height:1.7;color:var(--muted);text-align:center">
+  <p style="margin:0 0 4px">이 계산 결과는 참고용 추정치입니다. 실제 부과·환급액은 국민건강보험공단(1577-1000) 확인이 기준입니다.</p>
+  <p style="margin:0">건강보험료 소득정산 조정 신청 · 국민건강보험공단 1577-1000</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-in" role="dialog" aria-modal="true" aria-label="안내문 직접 복사">
+    <div class="sheet-h"><b>안내문을 직접 복사해 주세요</b><button type="button" class="sheet-x" id="sheetX">닫기</button></div>
+    <p class="sheet-p">브라우저가 자동 복사를 막았습니다. 아래 내용은 이미 전체 선택되어 있으니 그대로 복사해 붙여넣으세요.</p>
+    <textarea id="sheetT" readonly></textarea>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- data ---------- */
+var TYPES=[["biz","사업"],["wage","근로"],["int","이자"],["div","배당"],["pen","연금"],["etc","기타"]];
+var YRS=[2025,2026,2027];
+var RT={2025:{r:7.09,l:12.95,min:19780},2026:{r:7.19,l:13.14,min:20160},2027:{r:7.19,l:13.14,min:20160,a:1},2028:{r:7.19,l:13.14,min:20160,a:1},2029:{r:7.19,l:13.14,min:20160,a:1}};
+function z(){return{biz:0,wage:0,int:0,div:0,pen:0,etc:0}}
+var S={Y:2026,type:"reg",s:3,e:12,ext:12,I:{b2:Object.assign(z(),{biz:50000000}),b1:Object.assign(z(),{biz:48000000}),ex:Object.assign(z(),{biz:20000000}),nx:Object.assign(z(),{biz:30000000})}};
+var pend=false;
+
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id)}
+function won(v){return Math.round(v).toLocaleString("ko-KR")+"원"}
+function sgn(v){return (v>0?"+":v<0?"−":"")+won(Math.abs(v))}
+function man(v){return (v/10000).toLocaleString("ko-KR",{maximumFractionDigits:0})+"만원"}
+function fmtM(v){return v?(v/10000).toLocaleString("ko-KR",{maximumFractionDigits:4}):""}
+function f10(v){return Math.floor(v/10)*10}
+function parseNum(v){return Number(String(v).replace(/[^\d.]/g,""))||0}
+function sum(o){return TYPES.reduce(function(a,t){return a+o[t[0]]},0)}
+function K(){return S.Y<=2025}
+function setSign(el,v){el.setAttribute("data-sign",v<0?"neg":v>0?"pos":"zero")}
+
+/* ---------- calculation (unchanged from the original guide) ---------- */
+function evalInc(o){var fin=o.int+o.div;return o.biz+o.etc+(fin>10000000?fin:0)+0.5*(o.wage+o.pen)}
+function hp(o,y){var r=RT[y],E=evalInc(o);
+  if(S.type==="reg")return E<=3360000?r.min:f10(E/12*r.r/100);
+  return E<=20000000?0:f10((E-20000000)/12*r.r/100)}
+function P(o,y){var h=hp(o,y);return h+f10(h*RT[y].l/100)}
+function scale(o,f){var r={};TYPES.forEach(function(t){r[t[0]]=o[t[0]]*f});return r}
+function segs(){var Y=S.Y,g=[];
+  var a1=Math.max(0,Math.min(S.e,10)-S.s+1),a2=Math.max(0,S.e-Math.max(S.s,11)+1);
+  if(a1)g.push({m:a1,b:"b2",y:Y,p:1});
+  if(a2)g.push({m:a2,b:"b1",y:Y,p:1});
+  if(S.ext)g.push({m:Math.min(S.ext,10),b:"b1",y:Y+1,p:2});
+  if(S.ext>10)g.push({m:S.ext-10,b:"act",y:Y+1,p:2});
+  return g}
+function model(f,nxo){var N=0,E=0,A=0,M=0,s1=0,s2=0;
+  var act=scale(S.I.ex,f),nx=nxo||S.I.nx;
+  segs().forEach(function(g){
+    var n=P(g.b==="act"?act:S.I[g.b],g.y),e=P(S.I.ex,g.y),a=P(g.p===1?act:nx,g.y);
+    N+=n*g.m;E+=e*g.m;A+=a*g.m;M+=g.m;
+    if(g.p===1)s1+=(a-e)*g.m;else s2+=(a-e)*g.m});
+  return{N:N,E:E,A:A,M:M,s1:s1,s2:s2,settle:s1+s2,diff:A-N}}
+function breakeven(){var d=function(f){return model(f).diff};
+  if(d(0)>=0)return 0;
+  var lo=0,hi=1;
+  while(d(hi)<0&&hi<64)hi*=2;
+  if(hi>=64)return Infinity;
+  for(var i=0;i<40;i++){var m=(lo+hi)/2;if(d(m)<0)lo=m;else hi=m}
+  return lo}
+
+/* ---------- render: controls ---------- */
+function renderTop(){
+  var Y=S.Y;
+  $("yseg").innerHTML=YRS.map(function(y){
+    return '<button type="button" data-y="'+y+'" aria-pressed="'+(y===Y)+'">'+y+'년</button>'}).join("");
+  $("t-reg").setAttribute("aria-pressed",S.type==="reg");
+  $("t-emp").setAttribute("aria-pressed",S.type==="emp");
+  $("mhint").textContent="조정을 적용할 첫 달과 마지막 달을 차례로 눌러 주세요. 신청하지 않으면 1~10월은 "+(Y-2)+"년 소득, 11~12월은 "+(Y-1)+"년 소득으로 부과됩니다.";
+  $("extL").textContent="2개년도 신청 ("+(Y+1)+"년 1~12월도 조정)";
+  $("ext").checked=S.ext>0;
+  $("mbar").innerHTML=Array.from({length:12},function(_,i){
+    return '<button type="button" class="mo" data-m="'+(i+1)+'" aria-label="'+Y+'년 '+(i+1)+'월" aria-pressed="false"><b>'+(i+1)+'월</b><small></small></button>'}).join("");
+  renderInc();
+  renderRates();
+  pend=false;
+}
+
+function renderInc(){
+  var Y=S.Y,four=S.ext>0,cols=four?["b2","b1","ex","nx"]:["b2","b1","ex"];
+  var hd=[(Y-2)+"년",(Y-1)+"년",Y+"년",(Y+1)+"년"];
+  var sub=["1~10월 부과","11월 이후 부과",K()?"확정소득":"예상","예상"];
+  var sh=[String(Y-2).slice(2)+"년",String(Y-1).slice(2)+"년",K()?String(Y).slice(2)+"년 확정":String(Y).slice(2)+"년 예상",String(Y+1).slice(2)+"년 예상"];
+  var it=$("it");
+  it.className="inc"+(four?" four":" three");
+  var head='<div class="ihead"><span></span>'+cols.map(function(c,i){
+    return '<span class="c-'+c+'"><span class="y">'+hd[i]+'</span><span class="s">'+sub[i]+'</span></span>'}).join("")+'</div>';
+  var rows=TYPES.map(function(t){
+    var k=t[0],l=t[1];
+    return '<div class="irow'+(cols.length===3?" three":"")+'"><span class="k">'+l+'소득</span>'+cols.map(function(c,i){
+      return '<label class="f '+c+'"><span class="lab">'+sh[i]+'</span>'+
+        '<input data-c="'+c+'" data-k="'+k+'" inputmode="decimal" placeholder="0" autocomplete="off" '+
+        'aria-label="'+l+'소득 '+hd[i]+' '+sub[i]+'" value="'+fmtM(S.I[c][k])+'"></label>'}).join("")+'</div>'}).join("");
+  it.innerHTML=head+rows;
+  $("ihint").textContent="종합소득세 신고 기준 소득금액을 만원 단위로 넣으세요. 3,000만원은 3,000으로 입력합니다. "
+    +(K()?Y+"년은 국세청에 신고된 확정소득입니다.":Y+"년은 민원인이 예상하는 올해 소득입니다.")
+    +(four?" 조정이 "+(Y+1)+"년까지 이어지므로 "+(Y+1)+"년 예상 소득도 함께 넣어 주세요. "+(Y+1)+"년분은 이 소득을 기준으로 "+(Y+2)+"년 11월에 정산됩니다.":"");
+}
+
+function renderRates(){
+  var Y=S.Y;
+  var F=[["r","건보료율","%","건보료율 %"],["l","장기요양","%","장기요양 %"],["min","월 하한액","원","월 하한액"]];
+  var head='<div class="rhead"><span>연도</span>'+F.map(function(f){return '<span>'+f[3]+'</span>'}).join("")+'</div>';
+  var rows=[Y,Y+1].map(function(y){
+    return '<div class="rrow"><span class="k">'+y+'년'+(RT[y].a?"<em>가정</em>":"")+'</span>'+F.map(function(f){
+      return '<label class="f '+f[0]+'"><span class="lab">'+f[3]+'</span>'+
+        '<input data-ry="'+y+'" data-f="'+f[0]+'" inputmode="decimal" autocomplete="off" '+
+        'value="'+(f[0]==="min"?RT[y][f[0]].toLocaleString("ko-KR"):RT[y][f[0]])+'" aria-label="'+y+'년 '+f[3]+'"></label>'}).join("")+'</div>'}).join("");
+  $("rt").innerHTML=head+rows;
+}
+
+/* ---------- render: result ---------- */
+var txt="";
+function calc(){
+  var Y=S.Y,m=model(1),be=breakeven(),exSum=sum(S.I.ex);
+  var recTxt="";
+
+  document.querySelectorAll("#mbar .mo").forEach(function(b){
+    var k=+b.dataset.m,on=k>=S.s&&k<=S.e;
+    b.setAttribute("aria-pressed",on?"true":"false");
+    b.classList.toggle("pend",pend&&k===S.s);
+    b.querySelector("small").textContent=on?"조정":String(k<=10?Y-2:Y-1).slice(2)+"년 소득";
+  });
+
+  if(pend){
+    $("rangeTxt").innerHTML='시작 <b>'+S.s+'월</b>을 골랐습니다. 마지막 달을 눌러 주세요.';
+  }else{
+    $("rangeTxt").innerHTML='조정 <b>'+Y+'년 '+S.s+'~'+S.e+'월</b>'+(S.ext?' + '+(Y+1)+'년 1~'+S.ext+'월':'')+' <span class="cnt">총 '+m.M+'개월</span>';
+  }
+
+  $("ev").innerHTML='<span class="t">평가소득</span>'
+    +'<span class="c">'+(Y-2)+'년 '+man(evalInc(S.I.b2))+'</span>'
+    +'<span class="c">'+(Y-1)+'년 '+man(evalInc(S.I.b1))+'</span>'
+    +'<span class="c hi">'+Y+'년 '+(K()?"확정":"예상")+' '+man(evalInc(S.I.ex))+'</span>'
+    +(S.ext?'<span class="c">'+(Y+1)+'년 예상 '+man(evalInc(S.I.nx))+'</span>':'');
+
+  var d=m.diff,vNum=$("vNum"),vPill=$("vPill"),vt="",whyTxt="",noteTxt="";
+  if(!m.M){
+    vt="조정 기간을 선택하세요";
+    vNum.textContent="—";setSign(vNum,0);
+    vPill.textContent="기간 미선택";setSign(vPill,0);
+  }else if(d<0){
+    vt="총부담 "+won(-d)+" 감소"+(K()?"":" 예상");
+    vNum.textContent=sgn(d);setSign(vNum,d);
+    vPill.textContent=K()?"감소":"감소 예상";setSign(vPill,-d);
+    whyTxt="입력한 "+(K()?"확정":"예상")+" 소득을 기준으로 하면, 신청했을 때의 정산 후 총부담이 신청하지 않았을 때보다 "+won(-d)+" 적습니다."
+      +((be===Infinity||K())?"":" "+(Y)+"년 실제 소득이 약 "+man(exSum*be)+"(예상 소득의 "+Math.round(be*100)+"%)을 넘으면 오히려 총부담이 커집니다.");
+  }else if(d>0){
+    vt="총부담 "+won(d)+" 증가"+(K()?"":" 예상");
+    vNum.textContent=sgn(d);setSign(vNum,d);
+    vPill.textContent=K()?"증가":"증가 예상";setSign(vPill,d);
+    whyTxt=Y+"년 "+(K()?"확정":"예상")+" 소득이 부과 기준보다 많아, 신청하면 정산 후 총부담이 "+won(d)+" 늘어납니다."
+      +((be>0&&!K())?" 실제 소득이 약 "+man(exSum*be)+"보다 적으면 신청하지 않았을 때보다 부담이 줄어듭니다.":"");
+  }else{
+    vt="총부담 차이 없음";
+    vNum.textContent="0원";setSign(vNum,0);
+    vPill.textContent="변화 없음";setSign(vPill,0);
+    whyTxt="신청 여부와 관계없이 정산 후 총부담이 같습니다.";
+  }
+  if(m.M&&S.ext)noteTxt=(Y+1)+"년 소득이 예상과 같다는 전제로 계산한 금액입니다.";
+  $("why").textContent=whyTxt;
+  $("vnote").textContent=noteTxt;
+  $("vnote").hidden=!noteTxt;
+
+  var mon=m.M?(m.E-m.N)/m.M:0,monR=f10(mon);
+  $("k1").textContent=sgn(monR);setSign($("k1"),monR);
+  $("k2L").textContent=(Y+1)+"년 11월 정산";
+  $("k2S").textContent=Y+"년분 · "+(K()?"확정소득":"예상 소득")+" 기준";
+  $("k2").textContent=m.s1?sgn(m.s1):"0원";setSign($("k2"),m.s1);
+  $("k2bW").style.display=S.ext?"":"none";
+  $("k2bL").textContent=(Y+2)+"년 11월 정산";
+  $("k2bS").textContent=(Y+1)+"년분 · 예상 소득 기준";
+  $("k2b").textContent=m.s2?sgn(m.s2):"0원";setSign($("k2b"),m.s2);
+  $("k3").textContent=sgn(d);setSign($("k3"),d);
+
+  var w="";
+  if(S.ext&&m.M){
+    var rec=model(1,S.I.b1),inc=rec.s2-m.s2;
+    w='<span class="wtag">주의</span>'+(Y+1)+"년 1~"+S.ext+"월분은 "+(Y+1)+"년 소득으로 <b>"+(Y+2)+"년 11월에 따로 정산</b>됩니다. 위 정산액은 "+(Y+1)+"년 소득이 "+man(sum(S.I.nx))+"이라고 보고 계산한 것입니다.";
+    if(inc>0)w+=" "+(Y+1)+"년 소득이 "+(Y-1)+"년 수준("+man(sum(S.I.b1))+")으로 돌아오면 이 정산은 <b>"+sgn(rec.s2)+"</b>이 되고, 예상보다 "+won(inc)+" 더 부과됩니다.";
+    w+=" 소득이 회복되면 그 시점에 조정을 다시 신청해 한꺼번에 부과되는 금액을 줄이세요.";
+    if(inc>0)recTxt=(Y+1)+"년 소득이 "+(Y-1)+"년 수준으로 돌아오면 "+(Y+2)+"년 11월 정산은 "+sgn(rec.s2);
+  }
+  $("warn").innerHTML=w;
+
+  var mx=Math.max(m.N,m.A,1);
+  $("nT").textContent=won(m.N);
+  $("aT").textContent=won(m.A);
+  $("nB").style.width=(m.N/mx*100)+"%";
+  $("aB").style.width=(m.A/mx*100)+"%";
+
+  $("tl").innerHTML='<div class="tl-i"><span>'+Y+"."+S.s+"–"+S.e+'</span><b>조정 적용</b></div><i>→</i>'
+    +'<div class="tl-i"><span>'+(Y+1)+'.11</span><b>'+Y+'년분 정산</b></div>'
+    +(S.ext?'<i>→</i><div class="tl-i"><span>'+(Y+2)+'.11</span><b>'+(Y+1)+'년분 정산</b></div>':'');
+
+  $("mNum").textContent=m.M?sgn(d):"—";setSign($("mNum"),m.M?d:0);
+  $("mPill").textContent=!m.M?"기간 미선택":d<0?"감소":d>0?"증가":"변화 없음";
+  setSign($("mPill"),m.M?d:0);
+
+  $("fhint").textContent="가로축은 "+Y+"년 실제 소득(예상 소득의 0~200%), 세로축은 신청했을 때의 정산 후 총부담 차이입니다. 0선 아래는 신청하는 편이 부담이 적어지는 구간, 위는 부담이 늘어나는 구간입니다."
+    +(S.ext?" "+(Y+1)+"년 소득은 입력한 예상 소득으로 고정했습니다.":"");
+
+  var fs=[.5,.8,1,1.2,1.5];
+  if(be>0&&be<3&&!fs.some(function(x){return Math.abs(x-be)<.02}))fs.push(be);
+  fs.sort(function(a,b){return a-b});
+  $("sc").innerHTML=fs.map(function(f){
+    var r=model(f),isBe=Math.abs(f-be)<1e-9;
+    var sub=isBe?"손익분기":(f===1?"예상대로":"예상 소득의 "+Math.round(f*100)+"%");
+    var sg=r.diff<0?"neg":r.diff>0?"pos":"zero";
+    var cmp=r.diff<0?"부담 적음":r.diff>0?"부담 많음":"같음";
+    return '<tr class="'+(f===1?"me":"")+'"><td>'+man(exSum*f)+'<span class="sub">'+sub+'</span></td>'
+      +'<td>'+sgn(r.settle)+'</td><td data-sign="'+sg+'">'+sgn(r.diff)+'</td><td class="cmp" data-sign="'+sg+'">'+cmp+'</td></tr>'}).join("");
+
+  $("wi").style.display=K()?"none":"";
+  if(!K())draw(be,model,exSum);
+
+  /* 민원인 안내문 */
+  var period=Y+"년 "+S.s+"~"+S.e+"월"+(S.ext?" + "+(Y+1)+"년 1~"+S.ext+"월":"")+" (총 "+m.M+"개월)";
+  txt="[건강보험료 소득조정 신청 안내]\n\n"
+    +"· 조정 기간: "+period+"\n"
+    +"· "+Y+"년 "+(K()?"확정":"예상")+" 소득(소득금액 합계): "+man(exSum)+"\n\n"
+    +"■ 계산 결과\n"
+    +vt+"\n"
+    +"· 신청하지 않았을 때 "+won(m.N)+" → 신청했을 때 "+won(m.A)+" (정산 후 총액)\n\n"
+    +whyTxt+(noteTxt?" "+noteTxt:"")+"\n\n"
+    +"· 월 보험료 변화(평균): "+$("k1").textContent+"\n"
+    +"· "+(Y+1)+"년 11월 정산("+Y+"년분): "+$("k2").textContent+"\n"
+    +(S.ext?"· "+(Y+2)+"년 11월 정산("+(Y+1)+"년분, "+(Y+1)+"년 소득 "+man(sum(S.I.nx))+" 기준): "+$("k2b").textContent+"\n":"")
+    +"· 정산 후 총부담 차이: "+$("k3").textContent+"\n"
+    +(S.ext?"\n※ "+(Y+1)+"년 1~"+S.ext+"월분은 "+(Y+1)+"년 소득으로 "+(Y+2)+"년 11월에 따로 정산됩니다. 올해분이 환급이더라도 "+(Y+1)+"년 소득이 늘면 추가로 부과될 수 있으니, 소득이 회복되면 그 시점에 조정을 다시 신청하시기 바랍니다."+(recTxt?" ("+recTxt+")":"")+"\n":"")
+    +"※ 조정은 올해 소득에 맞춰 미리 내는 제도입니다. "+(Y+1)+"년 11월 국세청 확정소득으로 정산해 차액을 추가로 부과하거나 돌려줍니다.\n"
+    +"※ 정산은 사업·근로·이자·배당·연금·기타 6종 소득을 모두 합산해 이루어집니다. 신청 취소는 신청일로부터 90일 이내에만 가능하고, 정산 보험료가 부과된 뒤에는 취소할 수 없습니다. 정산 보험료는 최대 12회까지 분할납부할 수 있습니다.\n"
+    +"※ 입력한 소득으로 계산한 참고 금액이며 재산보험료·경감 등은 반영하지 않았습니다. 실제 금액은 확정소득과 공단 고지 기준에 따라 달라질 수 있고, 신청 여부는 본인이 판단하시면 됩니다.";
+}
+
+/* ---------- chart ---------- */
+function draw(be){
+  var s=$("sv");if(!s)return;
+  var W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  var cs=getComputedStyle(document.documentElement);
+  var C=function(n){return cs.getPropertyValue(n).trim()};
+  var col={down:C("--down"),up:C("--up"),ink:C("--ink"),ink2:C("--ink-2"),muted:C("--muted"),line:C("--line"),card:C("--card"),brand:C("--brand")};
+  var axis=W>=300;
+  var pl=axis?54:8,pr=12,pt=15,pb=24;
+  var n=60,xs=[],ys=[],i;
+  for(i=0;i<=n;i++){var f=2*i/n;xs.push(f);ys.push(model(f).diff)}
+  var lo=Math.min.apply(null,[0].concat(ys)),hi=Math.max.apply(null,[0].concat(ys));
+  if(lo===hi){lo-=100000;hi+=100000}
+  var pad=(hi-lo)*0.14;lo-=pad;hi+=pad;
+  var X=function(f){return pl+(W-pl-pr)*f/2};
+  var Yp=function(v){return pt+(H-pt-pb)*(hi-v)/(hi-lo)};
+  var y0=Yp(0),m1=model(1).diff;
+  var unit=10000,raw=(hi-lo)/unit/3,pw=Math.pow(10,Math.floor(Math.log10(raw||1))),nm=raw/pw;
+  var step=(nm<=1?1:nm<=2?2:nm<=2.5?2.5:nm<=5?5:10)*pw*unit;
+  var lbl=function(v){var q=Math.round(v/unit);return (q===0?"0":(q<0?"−":"")+Math.abs(q).toLocaleString("ko-KR"))+"만"};
+  var xy=function(f){return X(f).toFixed(1)+","+Yp(model(f).diff).toFixed(1)};
+  var pts=xs.map(function(f){return xy(f)}).join(" ");
+  var poly=X(0).toFixed(1)+","+y0.toFixed(1)+" "+pts+" "+X(2).toFixed(1)+","+y0.toFixed(1);
+  var g='<defs>'
+    +'<linearGradient id="gdn" gradientUnits="userSpaceOnUse" x1="0" y1="'+y0.toFixed(1)+'" x2="0" y2="'+H+'">'
+    +'<stop offset="0" stop-color="'+col.down+'" stop-opacity=".16"/><stop offset="1" stop-color="'+col.down+'" stop-opacity=".015"/></linearGradient>'
+    +'<linearGradient id="gup" gradientUnits="userSpaceOnUse" x1="0" y1="'+y0.toFixed(1)+'" x2="0" y2="'+pt+'">'
+    +'<stop offset="0" stop-color="'+col.up+'" stop-opacity=".12"/><stop offset="1" stop-color="'+col.up+'" stop-opacity=".015"/></linearGradient>'
+    +'<clipPath id="cb"><rect x="0" y="'+y0.toFixed(1)+'" width="'+W+'" height="'+Math.max(0,H-y0)+'"/></clipPath>'
+    +'<clipPath id="cg"><rect x="0" y="0" width="'+W+'" height="'+Math.max(0,y0)+'"/></clipPath>'
+    +'</defs>';
+  for(var v=Math.ceil(lo/step)*step;v<=hi;v+=step){
+    if(Math.abs(v)<step*.001)continue;
+    var gy=Yp(v).toFixed(1);
+    g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+gy+'" y2="'+gy+'" stroke="'+col.line+'" stroke-width="1" stroke-dasharray="2 4"/>';
+    if(axis)g+='<text x="'+(pl-9)+'" y="'+(Yp(v)+3.5).toFixed(1)+'" text-anchor="end" font-size="10" fill="'+col.muted+'">'+lbl(v)+'</text>';
+  }
+  [0,.5,1,1.5,2].forEach(function(f){
+    var x=X(f).toFixed(1);
+    if(f>0&&f<2)g+='<line x1="'+x+'" x2="'+x+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="'+col.line+'" stroke-width="1" stroke-dasharray="2 5"/>';
+    g+='<text x="'+x+'" y="'+(H-6)+'" text-anchor="'+(f===0?"start":f===2?"end":"middle")+'" font-size="10" fill="'+col.muted+'">'+Math.round(f*100)+'%</text>';
+  });
+  if(axis)g+='<text x="0" y="'+(pt-4)+'" font-size="9.5" fill="'+col.muted+'">만원</text>';
+  g+='<polygon points="'+poly+'" fill="url(#gdn)" clip-path="url(#cb)"/>';
+  g+='<polygon points="'+poly+'" fill="url(#gup)" clip-path="url(#cg)"/>';
+  g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y0.toFixed(1)+'" y2="'+y0.toFixed(1)+'" stroke="'+col.ink+'" stroke-width="1.2" opacity=".55"/>';
+  if(axis)g+='<text x="'+(pl-9)+'" y="'+(y0+3.5).toFixed(1)+'" text-anchor="end" font-size="10" font-weight="700" fill="'+col.ink2+'">0</text>';
+  if(be>0&&be<2){
+    var bx=X(be).toFixed(1);
+    g+='<line x1="'+bx+'" x2="'+bx+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="'+col.muted+'" stroke-width="1.2" stroke-dasharray="4 4"/>';
+    g+='<text x="'+(X(be)+(be>1.6?-5:5)).toFixed(1)+'" y="'+(pt+9)+'" text-anchor="'+(be>1.6?"end":"start")+'" font-size="10" font-weight="700" fill="'+col.muted+'" paint-order="stroke" stroke="'+col.card+'" stroke-width="3">손익분기 '+Math.round(be*100)+'%</text>';
+  }
+  g+='<polyline points="'+pts+'" fill="none" stroke="'+col.down+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#cb)"/>';
+  g+='<polyline points="'+pts+'" fill="none" stroke="'+col.up+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#cg)"/>';
+  var mx=X(1),my=Yp(m1);
+  g+='<line x1="'+mx.toFixed(1)+'" x2="'+mx.toFixed(1)+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="'+col.brand+'" stroke-width="1" opacity=".28"/>';
+  g+='<circle cx="'+mx.toFixed(1)+'" cy="'+my.toFixed(1)+'" r="5.5" fill="'+col.card+'" stroke="'+col.brand+'" stroke-width="2.5"/>';
+  var ly=my+(m1<0?-11:18);
+  if(ly<pt+11)ly=my+18;
+  if(ly>H-pb-2)ly=my-11;
+  g+='<text x="'+mx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="'+col.brand+'" paint-order="stroke" stroke="'+col.card+'" stroke-width="3">예상</text>';
+  s.innerHTML=g;
+}
+
+/* ---------- toast ---------- */
+var toastTimer=null;
+function toast(msg){
+  var t=$("toast");
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove("show")},2200);
+}
+
+/* ---------- events ---------- */
+$("yseg").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  S.Y=+b.dataset.y;renderTop();calc();
+});
+$("t-reg").addEventListener("click",function(){S.type="reg";renderTop();calc()});
+$("t-emp").addEventListener("click",function(){S.type="emp";renderTop();calc()});
+
+$("mbar").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  var k=+b.dataset.m;
+  if(!pend){S.s=S.e=k;pend=true}
+  else{if(k<S.s){S.e=S.s;S.s=k}else S.e=k;pend=false}
+  calc();
+});
+
+document.body.addEventListener("input",function(e){
+  var el=e.target;
+  if(el.dataset&&el.dataset.c){
+    S.I[el.dataset.c][el.dataset.k]=Math.round(parseNum(el.value)*10000);
+    if(!el.value.includes(".")){
+      var p=el.value.length-(el.selectionStart||0);
+      el.value=fmtM(S.I[el.dataset.c][el.dataset.k]);
+      try{el.setSelectionRange(el.value.length-p,el.value.length-p)}catch(_){}
+    }
+  }else if(el.dataset&&el.dataset.ry){
+    RT[el.dataset.ry][el.dataset.f]=parseNum(el.value);
+  }else if(el.id==="ext"){
+    S.ext=el.checked?12:0;renderInc();
+  }else{return}
+  calc();
+});
+
+/* 새 상담: confirm() 대신 인라인 확인 */
+function openReset(open){
+  $("rstBox").hidden=!open;
+  $("reset").setAttribute("aria-expanded",open?"true":"false");
+}
+$("reset").addEventListener("click",function(){openReset($("rstBox").hidden)});
+$("rstNo").addEventListener("click",function(){openReset(false)});
+$("rstYes").addEventListener("click",function(){
+  S.I={b2:z(),b1:z(),ex:z(),nx:z()};S.s=1;S.e=12;S.ext=0;
+  openReset(false);renderTop();calc();window.scrollTo({top:0});
+  toast("입력을 비우고 새 상담을 시작했습니다");
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&!$("rstBox").hidden)openReset(false);
+  if(e.key==="Escape"&&!$("sheet").hidden)closeSheet();
+});
+
+/* 민원인 안내문 복사 */
+function closeSheet(){$("sheet").hidden=true}
+$("sheetX").addEventListener("click",closeSheet);
+$("sheet").addEventListener("click",function(e){if(e.target===$("sheet"))closeSheet()});
+
+$("copy").addEventListener("click",function(){
+  var done=function(){toast("민원인 안내문을 복사했습니다")};
+  var fallback=function(){
+    try{
+      var ta=document.createElement("textarea");
+      ta.value=txt;ta.setAttribute("readonly","");
+      ta.style.cssText="position:fixed;top:-1000px;left:0;opacity:0";
+      document.body.appendChild(ta);ta.select();
+      var ok=document.execCommand("copy");
+      document.body.removeChild(ta);
+      if(ok){done();return}
+    }catch(_){}
+    $("sheetT").value=txt;$("sheet").hidden=false;
+    var t=$("sheetT");t.focus();t.select();t.scrollTop=0;
+    toast("자동 복사가 막혀 안내문을 열었습니다");
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext!==false){
+    navigator.clipboard.writeText(txt).then(done,fallback);
+  }else fallback();
+});
+
+/* redraw on resize */
+if(window.ResizeObserver){
+  var ro=new ResizeObserver(function(){if(!K())draw(breakeven())});
+  ro.observe($("sv"));
+}else{
+  window.addEventListener("resize",function(){if(!K())draw(breakeven())});
+}
+/* redraw when the system theme changes */
+try{
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(!K())draw(breakeven())});
+}catch(_){}
+
+/* go */
+renderTop();calc();
+})();
+</script>
+</body>
+</html>
