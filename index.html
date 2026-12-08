@@ -133,7 +133,7 @@ button{cursor:pointer}
 .main{max-width:1240px;margin:0 auto;padding:clamp(16px,2.6vw,26px) clamp(16px,4vw,32px) 0}
 .col-in{min-width:0}
 @media (min-width:960px){
-  .main{display:grid;grid-template-columns:minmax(0,1fr) 412px;grid-template-areas:"input result" "notes result";align-items:start;gap:22px 24px}
+  .main{display:grid;grid-template-columns:minmax(0,1fr) 412px;grid-template-areas:"input result" "notes result";grid-template-rows:auto 1fr;align-items:start;gap:22px 24px}
   .col-in{grid-area:input}
   .result{grid-area:result}
   .notes{grid-area:notes}
@@ -188,14 +188,13 @@ button{cursor:pointer}
 
 /* ============ income grid ============ */
 .inc{--cols:4}
-.inc.three{--cols:3}
+.inc.five{--cols:5}
 .ihead,.irow{display:grid;grid-template-columns:78px repeat(var(--cols),minmax(0,1fr));gap:6px;align-items:center}
 .ihead{padding-bottom:7px;border-bottom:1px solid var(--line)}
 .ihead>span{display:flex;flex-direction:column;gap:1px;min-width:0}
 .ihead .y{font-size:11px;font-weight:700;color:var(--ink-2);white-space:nowrap;line-height:1.3}
 .ihead .s{font-size:9.5px;font-weight:500;color:var(--muted);white-space:nowrap;line-height:1.3}
 .ihead .c-ex .y{color:var(--brand)}
-.ihead .c-nx .y{color:var(--ink-2)}
 .irow{padding:6px 0;border-bottom:1px solid var(--line)}
 .irow:last-child{border-bottom:0}
 .irow .k{font-size:12px;font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -211,6 +210,9 @@ button{cursor:pointer}
 .f input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px var(--brand-soft)}
 .f.ex input{background:var(--brand-soft);border-color:var(--brand-line)}
 .f.ex input:focus{background:var(--card)}
+.f.cf input,.f.nx input{border-color:var(--up-line);background:var(--up-soft)}
+.f.cf input:focus,.f.nx input:focus{background:var(--card)}
+.ihead .c-cf .y,.ihead .c-nx .y{color:var(--up)}
 .ev{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)}
 .ev .t{font-size:10px;font-weight:700;letter-spacing:.05em;color:var(--muted);margin-right:2px}
 .ev .c{
@@ -279,21 +281,13 @@ button{cursor:pointer}
 .bar .fi{height:100%;border-radius:999px;background:var(--line-strong);transition:width .35s ease}
 .bar.on .fi{background:var(--solid)}
 
-.tl{display:flex;align-items:center;gap:5px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
-.tl .tl-i{display:flex;flex-direction:column;gap:0;min-width:0;flex:1}
-.tl .tl-i span{font-size:9.5px;font-weight:600;color:var(--muted);white-space:nowrap;letter-spacing:-.02em}
-.tl .tl-i b{font-size:11px;font-weight:700;color:var(--ink-2);white-space:nowrap}
-.tl i{font-style:normal;color:var(--line-strong);font-size:10px;flex:none}
+.tl{display:flex;align-items:stretch;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+.tl .tl-i{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:1 1 0;min-width:0;padding:9px 4px;border:1px solid var(--line);border-radius:10px;text-align:center}
+.tl .tl-i span{font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap;letter-spacing:-.02em;line-height:1.3}
+.tl .tl-i b{font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;line-height:1.3}
+.tl i{display:flex;align-items:center;justify-content:center;flex:0 0 26px;font-style:normal;font-size:13px;line-height:1;color:var(--muted)}
 
 .wi{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
-.wi h3{font-size:13px;font-weight:700;letter-spacing:-.02em}
-.legend{display:flex;flex-wrap:wrap;gap:3px 12px;margin:0 0 7px}
-.legend .lg{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;color:var(--muted);white-space:nowrap}
-.legend .lg i{width:7px;height:7px;border-radius:2px;background:var(--down);flex:none}
-.legend .lg.u i{background:var(--up)}
-.fig{position:relative;height:204px;margin:0 0 2px}
-.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-
 .sc{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:4px}
 .sc th{font-size:9.5px;font-weight:600;color:var(--muted);text-align:right;padding:0 2px 5px;border-bottom:1px solid var(--line);white-space:nowrap}
 .sc th:first-child,.sc td:first-child{text-align:left}
@@ -316,6 +310,24 @@ button{cursor:pointer}
 .copy:hover{filter:brightness(1.06)}
 .copy:active{transform:translateY(1px)}
 .copy svg{width:15px;height:15px;flex:none}
+.copy.gbtn{background:var(--card);color:var(--brand);border:1.5px solid var(--brand)}
+
+/* ============ settlement statement ============ */
+.st{display:grid;gap:9px;margin-top:13px}
+.st h3{font-size:13px;font-weight:700;letter-spacing:-.02em}
+.stc{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--card)}
+.sth{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:7px}
+.sth b{display:block;font-size:13px;font-weight:800}
+.sth span.s{display:block;font-size:10.5px;color:var(--muted)}
+.str{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11.5px;color:var(--ink-2);padding:3px 0}
+.str b{white-space:nowrap}
+.str.tot{border-top:1px solid var(--line);margin-top:4px;padding-top:7px;font-weight:700;color:var(--ink)}
+.str.tot b{font-size:17px;font-weight:800}
+.stc [data-sign="neg"],.stsum [data-sign="neg"]{color:var(--down)}
+.stc [data-sign="pos"],.stsum [data-sign="pos"]{color:var(--up)}
+.stx{font-size:10px;color:var(--muted);text-align:right}
+.stc summary{font-size:11px;font-weight:700;color:var(--brand);cursor:pointer;margin-top:7px}
+.stsum{display:flex;justify-content:space-between;gap:8px;background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;padding:9px 12px;font-size:11.5px;font-weight:700}
 
 /* ============ notes ============ */
 .notes{padding:0;min-width:0}
@@ -365,7 +377,7 @@ button{cursor:pointer}
 /* ============ small screens ============ */
 @media (max-width:599px){
   .ihead{display:none}
-  .irow{grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:6px;padding:9px 0}
+  .irow{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:9px 0}
   .irow .k{grid-column:1/-1;font-size:11.5px;margin-bottom:1px}
   .lab{display:block}
   .f input{min-height:38px;font-size:16px;padding:7px 6px}
@@ -375,10 +387,9 @@ button{cursor:pointer}
   .rrow .k{grid-column:1/-1;margin-bottom:1px}
   .kpi b{font-size:13.5px}
   .vnum{font-size:26px}
-  .fig{height:188px}
 }
 @media (max-width:359px){
-  .irow,.inc.three .irow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .irow{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:379px){
   .kpi{grid-template-columns:minmax(0,1fr)}
@@ -435,11 +446,6 @@ button{cursor:pointer}
       <div class="ev" id="ev"></div>
     </section>
 
-    <details class="card rates">
-      <summary class="step"><span class="n">3</span><span class="h2">요율</span><span class="tg"></span></summary>
-      <p class="hint">공단 고시 요율이 들어 있습니다. 아직 확정되지 않은 연도는 직전 연도 값으로 가정했으니, 고시가 나오면 고쳐 주세요.</p>
-      <div id="rt"></div>
-    </details>
   </div>
 
   <aside class="result" id="res">
@@ -451,6 +457,8 @@ button{cursor:pointer}
     </div>
     <p class="disc">입력한 소득으로 계산한 참고 금액입니다. 실제 고지액은 확정소득과 부과 기준에 따라 달라질 수 있으며, 신청 여부는 본인이 판단하시면 됩니다.</p>
 
+    <button type="button" class="copy gbtn" id="guideBtn">민원인 안내 화면 열기</button>
+
     <div class="kpi">
       <div><span class="kl">월 보험료 변화</span><span class="ks">조정 기간 평균</span><b id="k1">0원</b></div>
       <div><span class="kl" id="k2L"></span><span class="ks" id="k2S"></span><b id="k2">0원</b></div>
@@ -458,26 +466,21 @@ button{cursor:pointer}
       <div><span class="kl">정산 후 총부담 차이</span><span class="ks">신청하지 않았을 때 대비</span><b id="k3">0원</b></div>
     </div>
 
-    <p class="warn" id="warn"></p>
+    <div class="st" id="st"></div>
+
+    <p class="warn" id="warn" hidden></p>
 
     <div class="bars">
       <div class="bar"><div class="t"><span>신청하지 않았을 때</span><b id="nT"></b></div><div class="tr"><div class="fi" id="nB"></div></div></div>
-      <div class="bar on"><div class="t"><span>신청했을 때 (정산 후 총액)</span><b id="aT"></b></div><div class="tr"><div class="fi" id="aB"></div></div></div>
+      <div class="bar on"><div class="t"><span>신청했을 때 (11월 정산까지 낸 총액)</span><b id="aT"></b></div><div class="tr"><div class="fi" id="aB"></div></div></div>
     </div>
 
     <div class="tl" id="tl" role="group" aria-label="정산 일정"></div>
 
-    <div class="wi" id="wi">
-      <h3>실제 소득이 예상과 다르면?</h3>
-      <p class="hint" id="fhint"></p>
-      <div class="legend" aria-hidden="true"><span class="lg d"><i></i>0선 아래 · 부담 감소</span><span class="lg u"><i></i>0선 위 · 부담 증가</span></div>
-      <div class="fig"><svg id="sv" role="img" aria-label="실제 소득에 따른 정산 후 총부담 차이"></svg></div>
-      <table class="sc">
-        <colgroup><col style="width:34%"><col style="width:23%"><col style="width:26%"><col style="width:17%"></colgroup>
-        <thead><tr><th>실제 소득</th><th>정산 합계</th><th>총부담 차이</th><th>비교</th></tr></thead>
-        <tbody id="sc"></tbody>
-      </table>
-    </div>
+    <details class="rates wi">
+      <summary class="step"><span class="h2">요율</span><span class="tg"></span></summary>
+      <div id="rt"></div>
+    </details>
 
     <button type="button" class="copy" id="copy">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5.5 15V5.5A2.5 2.5 0 0 1 8 3h7"/></svg>
@@ -489,7 +492,7 @@ button{cursor:pointer}
   <div class="card">
     <h2>소득정산 신청 전에 꼭 확인하세요</h2>
     <ol>
-      <li>조정은 보험료를 깎아 주는 제도가 아니라, <b>올해 소득에 맞춰 미리 내는</b> 제도입니다. 다음 해 11월 국세청 확정소득으로 다시 계산해 차액을 추가로 부과하거나 돌려줍니다.</li>
+      <li>조정은 보험료를 깎아 주는 제도가 아니라, <b>올해 소득에 맞춰 미리 내는</b> 제도입니다. 다음 해 11월 국세청 확정소득으로 <b>1~12월 전체</b>를 다시 계산해 차액을 추가로 부과하거나 돌려줍니다.</li>
       <li>조정이 다음 해까지 이어지면, 다음 해분은 다음 해 소득으로 계산해 <b>그다음 해 11월에 따로 정산</b>합니다. 올해분에서 환급이 나와도 다음 해 소득이 다시 늘면 다음 해분은 추가로 부과될 수 있습니다. 소득이 회복되면 그 시점에 조정을 다시 신청해 미리 맞춰 내는 편이 좋습니다.</li>
       <li>정산 후 총부담이 줄어드는 것은 소득이 실제로 줄어든 경우입니다. 확정소득이 예상보다 많으면 그 차이만큼 나중에 한꺼번에 부과됩니다.</li>
       <li>한 종류 소득만 조정해도 정산은 사업·근로·이자·배당·연금·기타 <b>6종 소득을 모두 합산</b>해 이루어집니다.</li>
@@ -499,7 +502,7 @@ button{cursor:pointer}
     </ol>
     <div class="basis">
       <b>계산 기준</b>
-      <p>지역가입자 소득보험료 = 평가소득 ÷ 12 × 건보료율(연 평가소득 336만원 이하는 월 하한액 적용). 직장 보수외소득 = (평가소득 − 2,000만원) ÷ 12 × 건보료율. 평가소득은 사업·이자·배당·기타소득 100%, 근로·연금소득 50%로 잡고, 이자·배당 합계가 1,000만원 이하면 빼고 계산합니다. 조정하지 않으면 1~10월은 전전년, 11월~다음 해 10월은 전년 소득, 다음 해 11~12월은 올해 확정소득으로 부과되는 것으로 보았습니다. 조정 기간 중 올해분은 올해 소득으로 다음 해 11월에, 다음 해분은 다음 해 소득으로 그다음 해 11월에 정산하는 것으로 나누어 계산했습니다. 장기요양보험료는 건보료에 대한 비율로 더하고, 월 보험료는 10원 미만을 버립니다. 재산보험료·경감·상한액·세대원 소득 합산은 반영하지 않은 추정치입니다. 실제 결정은 공단 부과 시스템 조회 결과를 기준으로 안내하세요. 입력값은 저장되지 않으며, 창을 닫거나 '새 상담'을 누르면 사라집니다. 처음 화면의 숫자는 예시입니다.</p>
+      <p>지역가입자 소득보험료 = 평가소득 ÷ 12 × 건보료율(연 평가소득 336만원 이하는 월 하한액 적용). 직장 보수외소득 = (평가소득 − 2,000만원) ÷ 12 × 건보료율. 평가소득은 사업·이자·배당·기타소득 100%, 근로·연금소득 50%로 잡고, 이자·배당 합계가 1,000만원 이하면 빼고 계산합니다. 조정하지 않으면 1~10월은 전전년, 11월~다음 해 10월은 전년 소득, 다음 해 11~12월은 올해 확정소득으로 부과되는 것으로 보았습니다. 조정 기간에는 조정 신청 소득으로 보험료를 내고, 올해분은 올해 귀속소득이 넘어오는 다음 해 11월에, 다음 해분은 다음 해 귀속소득이 넘어오는 그다음 해 11월에 다시 계산합니다. 정산은 조정한 달과 관계없이 그해 1~12월 전체를 대상으로 하며, 정산액 = 귀속소득으로 다시 계산한 1~12월 보험료 − 1~12월에 이미 낸 보험료(플러스면 추가부과, 마이너스면 환급)입니다. 총액 비교도 같은 12개월 기준입니다. 장기요양보험료는 건보료에 대한 비율로 더하고, 월 보험료는 10원 미만을 버립니다. 재산보험료·경감·상한액·세대원 소득 합산은 반영하지 않은 추정치입니다. 실제 결정은 공단 부과 시스템 조회 결과를 기준으로 안내하세요. 입력값은 저장되지 않으며, 창을 닫거나 '새 상담'을 누르면 사라집니다. 처음 화면의 숫자는 예시입니다.</p>
     </div>
   </div>
 </section>
@@ -527,9 +530,15 @@ button{cursor:pointer}
 /* ---------- data ---------- */
 var TYPES=[["biz","사업"],["wage","근로"],["int","이자"],["div","배당"],["pen","연금"],["etc","기타"]];
 var YRS=[2025,2026,2027];
-var RT={2025:{r:7.09,l:12.95,min:19780},2026:{r:7.19,l:13.14,min:20160},2027:{r:7.19,l:13.14,min:20160,a:1},2028:{r:7.19,l:13.14,min:20160,a:1},2029:{r:7.19,l:13.14,min:20160,a:1}};
+var RT={2025:{r:7.09,l:12.95,min:19780},2026:{r:7.19,l:13.14,min:20160},2027:{r:7.19,l:13.9,min:20160,a:"하한액 가정"},2028:{r:7.19,l:13.9,min:20160,a:"가정"},2029:{r:7.19,l:13.9,min:20160,a:"가정"}};
 function z(){return{biz:0,wage:0,int:0,div:0,pen:0,etc:0}}
-var S={Y:2026,type:"reg",s:3,e:12,ext:12,I:{b2:Object.assign(z(),{biz:50000000}),b1:Object.assign(z(),{biz:48000000}),ex:Object.assign(z(),{biz:20000000}),nx:Object.assign(z(),{biz:30000000})}};
+var S={Y:2026,type:"reg",s:3,e:12,ext:12,I:{b2:Object.assign(z(),{biz:50000000}),b1:Object.assign(z(),{biz:48000000}),ex:Object.assign(z(),{biz:20000000}),cf:Object.assign(z(),{biz:30000000}),nx:Object.assign(z(),{biz:35000000})}};
+/* typed: 칸에 값을 넣었는지(0원 입력과 미입력을 구분) */
+var typed={},opened={};
+function resetTyped(){["b2","b1","ex","cf","nx"].forEach(function(c){typed[c]={};TYPES.forEach(function(t){typed[c][t[0]]=S.I[c][t[0]]>0})})}
+function has(c){return TYPES.some(function(t){return typed[c][t[0]]})}
+/* 귀속소득을 아직 안 넣었으면 조정 신청 소득 그대로로 본다 */
+function inc(c){return has(c)?S.I[c]:S.I.ex}
 var pend=false;
 
 /* ---------- helpers ---------- */
@@ -541,30 +550,37 @@ function fmtM(v){return v?(v/10000).toLocaleString("ko-KR",{maximumFractionDigit
 function f10(v){return Math.floor(v/10)*10}
 function parseNum(v){return Number(String(v).replace(/[^\d.]/g,""))||0}
 function sum(o){return TYPES.reduce(function(a,t){return a+o[t[0]]},0)}
-function K(){return S.Y<=2025}
+/* y년 귀속소득은 y+1년 11월에 넘어온다 */
+function K(y){y=y||S.Y;var d=new Date();return d.getFullYear()>y+1||(d.getFullYear()===y+1&&d.getMonth()>=10)}
 function setSign(el,v){el.setAttribute("data-sign",v<0?"neg":v>0?"pos":"zero")}
 
-/* ---------- calculation (unchanged from the original guide) ---------- */
+/* ---------- calculation ---------- */
 function evalInc(o){var fin=o.int+o.div;return o.biz+o.etc+(fin>10000000?fin:0)+0.5*(o.wage+o.pen)}
 function hp(o,y){var r=RT[y],E=evalInc(o);
   if(S.type==="reg")return E<=3360000?r.min:f10(E/12*r.r/100);
   return E<=20000000?0:f10((E-20000000)/12*r.r/100)}
 function P(o,y){var h=hp(o,y);return h+f10(h*RT[y].l/100)}
 function scale(o,f){var r={};TYPES.forEach(function(t){r[t[0]]=o[t[0]]*f});return r}
-function segs(){var Y=S.Y,g=[];
-  var a1=Math.max(0,Math.min(S.e,10)-S.s+1),a2=Math.max(0,S.e-Math.max(S.s,11)+1);
-  if(a1)g.push({m:a1,b:"b2",y:Y,p:1});
-  if(a2)g.push({m:a2,b:"b1",y:Y,p:1});
-  if(S.ext)g.push({m:Math.min(S.ext,10),b:"b1",y:Y+1,p:2});
-  if(S.ext>10)g.push({m:S.ext-10,b:"act",y:Y+1,p:2});
-  return g}
-function model(f,nxo){var N=0,E=0,A=0,M=0,s1=0,s2=0;
-  var act=scale(S.I.ex,f),nx=nxo||S.I.nx;
-  segs().forEach(function(g){
-    var n=P(g.b==="act"?act:S.I[g.b],g.y),e=P(S.I.ex,g.y),a=P(g.p===1?act:nx,g.y);
-    N+=n*g.m;E+=e*g.m;A+=a*g.m;M+=g.m;
-    if(g.p===1)s1+=(a-e)*g.m;else s2+=(a-e)*g.m});
-  return{N:N,E:E,A:A,M:M,s1:s1,s2:s2,settle:s1+s2,diff:A-N}}
+/* 공단 지침: 조정을 받은 연도는 조정한 달과 관계없이 1~12월 전체를 정산한다.
+   f==null: 입력한 귀속소득 / f 숫자: Y년 귀속소득이 신청 소득의 f배라고 가정 */
+function model(f,nxo){var N=0,E=0,A=0,M=0,chg=0,part={};
+  var act=f==null?inc("cf"):scale(S.I.ex,f),nx=nxo||inc("nx");
+  [1,2].forEach(function(p){
+    var y=S.Y+p-1,src=p===1?act:nx,q=part[p]={m:0,adj:0,paid:0,due:0,h:0,rows:[]};
+    if(p===2&&!S.ext)return;
+    for(var mo=1;mo<=12;mo++){
+      var on=p===1?(mo>=S.s&&mo<=S.e):mo<=S.ext;
+      /* 신청하지 않았을 때의 부과 기준 */
+      var base=p===1?(mo<=10?S.I.b2:S.I.b1):(mo<=10?S.I.b1:act);
+      var n=P(base,y),paid=on?P(S.I.ex,y):n,due=P(src,y);
+      N+=n;E+=paid;A+=due;
+      if(on){M++;q.adj++;chg+=paid-n}
+      q.m++;q.paid+=paid;q.due+=due;q.h+=hp(src,y)-hp(on?S.I.ex:base,y);
+      q.rows.push({y:y,mo:mo,on:on,n:n,paid:paid,due:due});
+    }
+  });
+  var s1=part[1].due-part[1].paid,s2=part[2].due-part[2].paid;
+  return{N:N,E:E,A:A,M:M,chg:chg,s1:s1,s2:s2,settle:s1+s2,diff:A-N,part:part}}
 function breakeven(){var d=function(f){return model(f).diff};
   if(d(0)>=0)return 0;
   var lo=0,hi=1;
@@ -580,7 +596,7 @@ function renderTop(){
     return '<button type="button" data-y="'+y+'" aria-pressed="'+(y===Y)+'">'+y+'년</button>'}).join("");
   $("t-reg").setAttribute("aria-pressed",S.type==="reg");
   $("t-emp").setAttribute("aria-pressed",S.type==="emp");
-  $("mhint").textContent="조정을 적용할 첫 달과 마지막 달을 차례로 눌러 주세요. 신청하지 않으면 1~10월은 "+(Y-2)+"년 소득, 11~12월은 "+(Y-1)+"년 소득으로 부과됩니다.";
+  $("mhint").textContent="조정을 적용할 첫 달과 마지막 달을 차례로 눌러 주세요. 신청하지 않으면 1~10월은 "+(Y-2)+"년 소득, 11~12월은 "+(Y-1)+"년 소득으로 부과됩니다. 11월 정산은 조정한 달과 관계없이 1~12월 전체를 대상으로 합니다.";
   $("extL").textContent="2개년도 신청 ("+(Y+1)+"년 1~12월도 조정)";
   $("ext").checked=S.ext>0;
   $("mbar").innerHTML=Array.from({length:12},function(_,i){
@@ -591,24 +607,24 @@ function renderTop(){
 }
 
 function renderInc(){
-  var Y=S.Y,four=S.ext>0,cols=four?["b2","b1","ex","nx"]:["b2","b1","ex"];
-  var hd=[(Y-2)+"년",(Y-1)+"년",Y+"년",(Y+1)+"년"];
-  var sub=["1~10월 부과","11월 이후 부과",K()?"확정소득":"예상","예상"];
-  var sh=[String(Y-2).slice(2)+"년",String(Y-1).slice(2)+"년",K()?String(Y).slice(2)+"년 확정":String(Y).slice(2)+"년 예상",String(Y+1).slice(2)+"년 예상"];
+  var Y=S.Y,two=S.ext>0,cols=two?["b2","b1","ex","cf","nx"]:["b2","b1","ex","cf"];
+  var yy=function(y){return String(y).slice(2)};
+  var hd=[(Y-2)+"년",(Y-1)+"년",Y+"년 신청",Y+"년 귀속",(Y+1)+"년 귀속"];
+  var sub=["1~10월 부과","11월 이후 부과","조정 때 소득",(Y+1)+".11 정산",(Y+2)+".11 정산"];
+  var sh=[yy(Y-2)+"년",yy(Y-1)+"년",yy(Y)+"년 신청",yy(Y)+"년 귀속",yy(Y+1)+"년 귀속"];
   var it=$("it");
-  it.className="inc"+(four?" four":" three");
+  it.className="inc"+(two?" five":" four");
   var head='<div class="ihead"><span></span>'+cols.map(function(c,i){
     return '<span class="c-'+c+'"><span class="y">'+hd[i]+'</span><span class="s">'+sub[i]+'</span></span>'}).join("")+'</div>';
   var rows=TYPES.map(function(t){
     var k=t[0],l=t[1];
-    return '<div class="irow'+(cols.length===3?" three":"")+'"><span class="k">'+l+'소득</span>'+cols.map(function(c,i){
+    return '<div class="irow"><span class="k">'+l+'소득</span>'+cols.map(function(c,i){
       return '<label class="f '+c+'"><span class="lab">'+sh[i]+'</span>'+
         '<input data-c="'+c+'" data-k="'+k+'" inputmode="decimal" placeholder="0" autocomplete="off" '+
-        'aria-label="'+l+'소득 '+hd[i]+' '+sub[i]+'" value="'+fmtM(S.I[c][k])+'"></label>'}).join("")+'</div>'}).join("");
+        'aria-label="'+l+'소득 '+hd[i]+' '+sub[i]+'" value="'+(S.I[c][k]?fmtM(S.I[c][k]):typed[c][k]?"0":"")+'"></label>'}).join("")+'</div>'}).join("");
   it.innerHTML=head+rows;
-  $("ihint").textContent="종합소득세 신고 기준 소득금액을 만원 단위로 넣으세요. 3,000만원은 3,000으로 입력합니다. "
-    +(K()?Y+"년은 국세청에 신고된 확정소득입니다.":Y+"년은 민원인이 예상하는 올해 소득입니다.")
-    +(four?" 조정이 "+(Y+1)+"년까지 이어지므로 "+(Y+1)+"년 예상 소득도 함께 넣어 주세요. "+(Y+1)+"년분은 이 소득을 기준으로 "+(Y+2)+"년 11월에 정산됩니다.":"");
+  $("ihint").textContent="종합소득세 신고 기준 소득금액을 만원 단위로 넣으세요. 3,000만원은 3,000으로 입력합니다. '"+Y+"년 신청'은 조정 신청 때 적용한 소득, '"+Y+"년 귀속'은 "+(Y+1)+"년 11월에 국세청에서 넘어"+(K()?"온 확정소득":"올 소득(지금은 예상)")+"입니다."
+    +(two?" '"+(Y+1)+"년 귀속'은 "+(Y+2)+"년 11월 정산에 씁니다.":"")+" 귀속소득이 0원이면 0을 직접 입력하세요.";
 }
 
 function renderRates(){
@@ -616,7 +632,7 @@ function renderRates(){
   var F=[["r","건보료율","%","건보료율 %"],["l","장기요양","%","장기요양 %"],["min","월 하한액","원","월 하한액"]];
   var head='<div class="rhead"><span>연도</span>'+F.map(function(f){return '<span>'+f[3]+'</span>'}).join("")+'</div>';
   var rows=[Y,Y+1].map(function(y){
-    return '<div class="rrow"><span class="k">'+y+'년'+(RT[y].a?"<em>가정</em>":"")+'</span>'+F.map(function(f){
+    return '<div class="rrow"><span class="k">'+y+'년'+(RT[y].a?"<em>"+RT[y].a+"</em>":"")+'</span>'+F.map(function(f){
       return '<label class="f '+f[0]+'"><span class="lab">'+f[3]+'</span>'+
         '<input data-ry="'+y+'" data-f="'+f[0]+'" inputmode="decimal" autocomplete="off" '+
         'value="'+(f[0]==="min"?RT[y][f[0]].toLocaleString("ko-KR"):RT[y][f[0]])+'" aria-label="'+y+'년 '+f[3]+'"></label>'}).join("")+'</div>'}).join("");
@@ -625,9 +641,36 @@ function renderRates(){
 
 /* ---------- render: result ---------- */
 var txt="";
+function kind(v){return v>0?"추가부과":v<0?"환급":"차액 없음"}
+function parts(){
+  var Y=S.Y,l=[{p:1,y:Y,c:"cf"}];
+  if(S.ext)l.push({p:2,y:Y+1,c:"nx"});
+  return l}
+function renderStatement(m){
+  var h='<h3>11월 정산내역</h3>',total=0,ready=0,list=parts();
+  list.forEach(function(x){
+    var q=m.part[x.p];if(!q.m)return;
+    var d=q.due-q.paid,ok=has(x.c),sg=!ok||!d?"zero":d>0?"pos":"neg";
+    if(ok){total+=d;ready++}
+    h+='<div class="stc"><div class="sth"><div><b>'+(x.y+1)+'년 11월 정산</b><span class="s">'+x.y+'년 귀속소득 '+(ok?man(sum(S.I[x.c]))+(K(x.y)?" (확정)":" (예상)"):"입력 전")+' · 1~12월 전체 정산 (조정 '+q.adj+'개월)</span></div>'
+      +'<span class="pill" data-sign="'+sg+'">'+(ok?kind(d)+(K(x.y)?"":" 예상"):"입력 전")+'</span></div>';
+    if(!ok){h+='<p class="hint" style="margin:0">'+x.y+'년 귀속소득을 넣으면 환급·추가부과 금액이 나옵니다.</p></div>';return}
+    var ltc=d-q.h;
+    h+='<div class="str"><span>귀속소득으로 다시 계산한 보험료</span><b>'+won(q.due)+'</b></div>'
+      +'<div class="str"><span>1~12월에 이미 낸 보험료</span><b>− '+won(q.paid)+'</b></div>'
+      +'<div class="str tot"><span>'+kind(d)+'</span><b data-sign="'+sg+'">'+won(Math.abs(d))+'</b></div>'
+      +'<div class="stx">건강보험 '+sgn(q.h)+' · 장기요양 '+sgn(ltc)+'</div>'
+      +'<details data-p="'+x.p+'"'+(opened[x.p]?" open":"")+'><summary>월별 내역</summary><table class="sc"><thead><tr><th>적용 월</th><th>낸 보험료</th><th>정산 보험료</th><th>차액</th></tr></thead><tbody>'
+      +q.rows.map(function(r){var v=r.due-r.paid;return '<tr><td>'+r.y+'.'+r.mo+(r.on?' <span class="cmp">조정</span>':'')+'</td><td>'+won(r.paid)+'</td><td>'+won(r.due)+'</td><td data-sign="'+(v>0?"pos":v<0?"neg":"zero")+'">'+sgn(v)+'</td></tr>'}).join("")
+      +'</tbody></table></details></div>';
+  });
+  if(ready>1)h+='<div class="stsum"><span>두 번의 정산 합계</span><span data-sign="'+(total>0?"pos":total<0?"neg":"zero")+'">'+kind(total)+' '+won(Math.abs(total))+'</span></div>';
+  $("st").innerHTML=m.M?h:"";
+}
 function calc(){
-  var Y=S.Y,m=model(1),be=breakeven(),exSum=sum(S.I.ex);
+  var Y=S.Y,m=model(null),be=breakeven(),exSum=sum(S.I.ex),cfOk=has("cf"),cfSum=sum(inc("cf"));
   var recTxt="";
+  var basis=cfOk?Y+"년 귀속소득("+man(cfSum)+(K()?", 확정":", 예상")+")":"조정 신청 소득("+man(exSum)+")";
 
   document.querySelectorAll("#mbar .mo").forEach(function(b){
     var k=+b.dataset.m,on=k>=S.s&&k<=S.e;
@@ -645,57 +688,64 @@ function calc(){
   $("ev").innerHTML='<span class="t">평가소득</span>'
     +'<span class="c">'+(Y-2)+'년 '+man(evalInc(S.I.b2))+'</span>'
     +'<span class="c">'+(Y-1)+'년 '+man(evalInc(S.I.b1))+'</span>'
-    +'<span class="c hi">'+Y+'년 '+(K()?"확정":"예상")+' '+man(evalInc(S.I.ex))+'</span>'
-    +(S.ext?'<span class="c">'+(Y+1)+'년 예상 '+man(evalInc(S.I.nx))+'</span>':'');
+    +'<span class="c hi">'+Y+'년 신청 '+man(evalInc(S.I.ex))+'</span>'
+    +(cfOk?'<span class="c">'+Y+'년 귀속 '+man(evalInc(S.I.cf))+'</span>':'')
+    +(S.ext&&has("nx")?'<span class="c">'+(Y+1)+'년 귀속 '+man(evalInc(S.I.nx))+'</span>':'');
 
   var d=m.diff,vNum=$("vNum"),vPill=$("vPill"),vt="",whyTxt="",noteTxt="";
+  var sure=K()&&cfOk,tail=sure?"":" 예상";
   if(!m.M){
     vt="조정 기간을 선택하세요";
     vNum.textContent="—";setSign(vNum,0);
     vPill.textContent="기간 미선택";setSign(vPill,0);
   }else if(d<0){
-    vt="총부담 "+won(-d)+" 감소"+(K()?"":" 예상");
+    vt="총부담 "+won(-d)+" 감소"+tail;
     vNum.textContent=sgn(d);setSign(vNum,d);
-    vPill.textContent=K()?"감소":"감소 예상";setSign(vPill,-d);
-    whyTxt="입력한 "+(K()?"확정":"예상")+" 소득을 기준으로 하면, 신청했을 때의 정산 후 총부담이 신청하지 않았을 때보다 "+won(-d)+" 적습니다."
-      +((be===Infinity||K())?"":" "+(Y)+"년 실제 소득이 약 "+man(exSum*be)+"(예상 소득의 "+Math.round(be*100)+"%)을 넘으면 오히려 총부담이 커집니다.");
+    vPill.textContent="감소"+tail;setSign(vPill,d);
+    whyTxt=basis+"을 기준으로 하면, 신청했을 때의 정산 후 총부담이 신청하지 않았을 때보다 "+won(-d)+" 적습니다.";
   }else if(d>0){
-    vt="총부담 "+won(d)+" 증가"+(K()?"":" 예상");
+    vt="총부담 "+won(d)+" 증가"+tail;
     vNum.textContent=sgn(d);setSign(vNum,d);
-    vPill.textContent=K()?"증가":"증가 예상";setSign(vPill,d);
-    whyTxt=Y+"년 "+(K()?"확정":"예상")+" 소득이 부과 기준보다 많아, 신청하면 정산 후 총부담이 "+won(d)+" 늘어납니다."
-      +((be>0&&!K())?" 실제 소득이 약 "+man(exSum*be)+"보다 적으면 신청하지 않았을 때보다 부담이 줄어듭니다.":"");
+    vPill.textContent="증가"+tail;setSign(vPill,d);
+    whyTxt=basis+"을 기준으로 하면, 신청했을 때의 정산 후 총부담이 신청하지 않았을 때보다 "+won(d)+" 많습니다.";
   }else{
     vt="총부담 차이 없음";
     vNum.textContent="0원";setSign(vNum,0);
     vPill.textContent="변화 없음";setSign(vPill,0);
     whyTxt="신청 여부와 관계없이 정산 후 총부담이 같습니다.";
   }
-  if(m.M&&S.ext)noteTxt=(Y+1)+"년 소득이 예상과 같다는 전제로 계산한 금액입니다.";
+  var miss=parts().filter(function(x){return m.part[x.p].m&&!has(x.c)}).map(function(x){return x.y+"년"});
+  if(m.M&&miss.length)noteTxt=miss.join("·")+" 귀속소득을 넣지 않아, 조정 신청 소득 그대로라고 가정한 금액입니다.";
   $("why").textContent=whyTxt;
   $("vnote").textContent=noteTxt;
   $("vnote").hidden=!noteTxt;
 
-  var mon=m.M?(m.E-m.N)/m.M:0,monR=f10(mon);
+  var mon=m.M?m.chg/m.M:0,monR=f10(mon);
   $("k1").textContent=sgn(monR);setSign($("k1"),monR);
-  $("k2L").textContent=(Y+1)+"년 11월 정산";
-  $("k2S").textContent=Y+"년분 · "+(K()?"확정소득":"예상 소득")+" 기준";
-  $("k2").textContent=m.s1?sgn(m.s1):"0원";setSign($("k2"),m.s1);
+  var kp=function(id,x,v){
+    var ok=has(x.c);
+    $(id+"L").textContent=(x.y+1)+"년 11월 "+(ok?kind(v):"정산");
+    $(id+"S").textContent=x.y+"년 귀속 · "+(ok?(K(x.y)?"확정소득":"예상 소득"):"입력 전");
+    $(id).textContent=ok?sgn(v):"입력 전";setSign($(id),ok?v:0)};
+  kp("k2",{y:Y,c:"cf"},m.s1);
   $("k2bW").style.display=S.ext?"":"none";
-  $("k2bL").textContent=(Y+2)+"년 11월 정산";
-  $("k2bS").textContent=(Y+1)+"년분 · 예상 소득 기준";
-  $("k2b").textContent=m.s2?sgn(m.s2):"0원";setSign($("k2b"),m.s2);
+  kp("k2b",{y:Y+1,c:"nx"},m.s2);
+  renderStatement(m);
   $("k3").textContent=sgn(d);setSign($("k3"),d);
 
   var w="";
   if(S.ext&&m.M){
-    var rec=model(1,S.I.b1),inc=rec.s2-m.s2;
-    w='<span class="wtag">주의</span>'+(Y+1)+"년 1~"+S.ext+"월분은 "+(Y+1)+"년 소득으로 <b>"+(Y+2)+"년 11월에 따로 정산</b>됩니다. 위 정산액은 "+(Y+1)+"년 소득이 "+man(sum(S.I.nx))+"이라고 보고 계산한 것입니다.";
-    if(inc>0)w+=" "+(Y+1)+"년 소득이 "+(Y-1)+"년 수준("+man(sum(S.I.b1))+")으로 돌아오면 이 정산은 <b>"+sgn(rec.s2)+"</b>이 되고, 예상보다 "+won(inc)+" 더 부과됩니다.";
-    w+=" 소득이 회복되면 그 시점에 조정을 다시 신청해 한꺼번에 부과되는 금액을 줄이세요.";
-    if(inc>0)recTxt=(Y+1)+"년 소득이 "+(Y-1)+"년 수준으로 돌아오면 "+(Y+2)+"년 11월 정산은 "+sgn(rec.s2);
+    var rec=model(null,S.I.b1),more=rec.s2-m.s2;
+    w='<span class="wtag">주의</span>'+(Y+1)+"년 1~"+S.ext+"월분은 "+(Y+1)+"년 귀속소득으로 <b>"+(Y+2)+"년 11월에 따로 정산</b>됩니다.";
+    if(!K(Y+1)){
+      if(more>0){
+        recTxt=(Y+1)+"년 소득이 "+(Y-1)+"년 수준으로 돌아오면 "+(Y+2)+"년 11월 정산은 "+sgn(rec.s2);
+        w+=" "+(Y+1)+"년 소득이 "+(Y-1)+"년 수준("+man(sum(S.I.b1))+")으로 돌아오면 이 정산은 <b>"+sgn(rec.s2)+"</b>이 되고, 위 계산보다 "+won(more)+" 더 부과됩니다.";
+      }
+    }
   }
   $("warn").innerHTML=w;
+  $("warn").hidden=!w;
 
   var mx=Math.max(m.N,m.A,1);
   $("nT").textContent=won(m.N);
@@ -711,105 +761,65 @@ function calc(){
   $("mPill").textContent=!m.M?"기간 미선택":d<0?"감소":d>0?"증가":"변화 없음";
   setSign($("mPill"),m.M?d:0);
 
-  $("fhint").textContent="가로축은 "+Y+"년 실제 소득(예상 소득의 0~200%), 세로축은 신청했을 때의 정산 후 총부담 차이입니다. 0선 아래는 신청하는 편이 부담이 적어지는 구간, 위는 부담이 늘어나는 구간입니다."
-    +(S.ext?" "+(Y+1)+"년 소득은 입력한 예상 소득으로 고정했습니다.":"");
-
-  var fs=[.5,.8,1,1.2,1.5];
-  if(be>0&&be<3&&!fs.some(function(x){return Math.abs(x-be)<.02}))fs.push(be);
-  fs.sort(function(a,b){return a-b});
-  $("sc").innerHTML=fs.map(function(f){
-    var r=model(f),isBe=Math.abs(f-be)<1e-9;
-    var sub=isBe?"손익분기":(f===1?"예상대로":"예상 소득의 "+Math.round(f*100)+"%");
-    var sg=r.diff<0?"neg":r.diff>0?"pos":"zero";
-    var cmp=r.diff<0?"부담 적음":r.diff>0?"부담 많음":"같음";
-    return '<tr class="'+(f===1?"me":"")+'"><td>'+man(exSum*f)+'<span class="sub">'+sub+'</span></td>'
-      +'<td>'+sgn(r.settle)+'</td><td data-sign="'+sg+'">'+sgn(r.diff)+'</td><td class="cmp" data-sign="'+sg+'">'+cmp+'</td></tr>'}).join("");
-
-  $("wi").style.display=K()?"none":"";
-  if(!K())draw(be,model,exSum);
-
-  /* 민원인 안내문 */
-  var period=Y+"년 "+S.s+"~"+S.e+"월"+(S.ext?" + "+(Y+1)+"년 1~"+S.ext+"월":"")+" (총 "+m.M+"개월)";
-  txt="[건강보험료 소득조정 신청 안내]\n\n"
-    +"· 조정 기간: "+period+"\n"
-    +"· "+Y+"년 "+(K()?"확정":"예상")+" 소득(소득금액 합계): "+man(exSum)+"\n\n"
-    +"■ 계산 결과\n"
-    +vt+"\n"
-    +"· 신청하지 않았을 때 "+won(m.N)+" → 신청했을 때 "+won(m.A)+" (정산 후 총액)\n\n"
-    +whyTxt+(noteTxt?" "+noteTxt:"")+"\n\n"
-    +"· 월 보험료 변화(평균): "+$("k1").textContent+"\n"
-    +"· "+(Y+1)+"년 11월 정산("+Y+"년분): "+$("k2").textContent+"\n"
-    +(S.ext?"· "+(Y+2)+"년 11월 정산("+(Y+1)+"년분, "+(Y+1)+"년 소득 "+man(sum(S.I.nx))+" 기준): "+$("k2b").textContent+"\n":"")
-    +"· 정산 후 총부담 차이: "+$("k3").textContent+"\n"
-    +(S.ext?"\n※ "+(Y+1)+"년 1~"+S.ext+"월분은 "+(Y+1)+"년 소득으로 "+(Y+2)+"년 11월에 따로 정산됩니다. 올해분이 환급이더라도 "+(Y+1)+"년 소득이 늘면 추가로 부과될 수 있으니, 소득이 회복되면 그 시점에 조정을 다시 신청하시기 바랍니다."+(recTxt?" ("+recTxt+")":"")+"\n":"")
-    +"※ 조정은 올해 소득에 맞춰 미리 내는 제도입니다. "+(Y+1)+"년 11월 국세청 확정소득으로 정산해 차액을 추가로 부과하거나 돌려줍니다.\n"
-    +"※ 정산은 사업·근로·이자·배당·연금·기타 6종 소득을 모두 합산해 이루어집니다. 신청 취소는 신청일로부터 90일 이내에만 가능하고, 정산 보험료가 부과된 뒤에는 취소할 수 없습니다. 정산 보험료는 최대 12회까지 분할납부할 수 있습니다.\n"
-    +"※ 입력한 소득으로 계산한 참고 금액이며 재산보험료·경감 등은 반영하지 않았습니다. 실제 금액은 확정소득과 공단 고지 기준에 따라 달라질 수 있고, 신청 여부는 본인이 판단하시면 됩니다.";
+  /* 민원인 안내문: 안내 화면과 같은 내용 */
+  var D=guideData();
+  txt="["+D.title+"]\n조정 기간: "+D.period+"\n\n"
+    +D.rows.map(function(r,i){return (i+1)+". "+r.title+": "+r.amt+" "+r.word+"\n"
+      +(r.cond?"   ("+r.cond+")\n":"")
+      +r.lines.map(function(l){return "   "+l[0]+" "+l[1]}).join("\n")}).join("\n\n")
+    +(D.total?"\n\n■ 모두 합치면\n"+(D.total.eq?D.total.eq.map(function(t){return (t.op?t.op+" ":"")+t.v}).join(" ")+" = "+D.total.amt+"\n":"")
+      +D.total.lead+" "+D.total.amt+" "+D.total.tail+"\n("+D.total.note+")":"")
+    +"\n\n꼭 알아두세요\n"+D.tips.map(function(t){return "· "+t}).join("\n")+"\n\n※ "+D.foot;
+  sendGuide();
 }
 
-/* ---------- chart ---------- */
-function draw(be){
-  var s=$("sv");if(!s)return;
-  var W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-  var cs=getComputedStyle(document.documentElement);
-  var C=function(n){return cs.getPropertyValue(n).trim()};
-  var col={down:C("--down"),up:C("--up"),ink:C("--ink"),ink2:C("--ink-2"),muted:C("--muted"),line:C("--line"),card:C("--card"),brand:C("--brand")};
-  var axis=W>=300;
-  var pl=axis?54:8,pr=12,pt=15,pb=24;
-  var n=60,xs=[],ys=[],i;
-  for(i=0;i<=n;i++){var f=2*i/n;xs.push(f);ys.push(model(f).diff)}
-  var lo=Math.min.apply(null,[0].concat(ys)),hi=Math.max.apply(null,[0].concat(ys));
-  if(lo===hi){lo-=100000;hi+=100000}
-  var pad=(hi-lo)*0.14;lo-=pad;hi+=pad;
-  var X=function(f){return pl+(W-pl-pr)*f/2};
-  var Yp=function(v){return pt+(H-pt-pb)*(hi-v)/(hi-lo)};
-  var y0=Yp(0),m1=model(1).diff;
-  var unit=10000,raw=(hi-lo)/unit/3,pw=Math.pow(10,Math.floor(Math.log10(raw||1))),nm=raw/pw;
-  var step=(nm<=1?1:nm<=2?2:nm<=2.5?2.5:nm<=5?5:10)*pw*unit;
-  var lbl=function(v){var q=Math.round(v/unit);return (q===0?"0":(q<0?"−":"")+Math.abs(q).toLocaleString("ko-KR"))+"만"};
-  var xy=function(f){return X(f).toFixed(1)+","+Yp(model(f).diff).toFixed(1)};
-  var pts=xs.map(function(f){return xy(f)}).join(" ");
-  var poly=X(0).toFixed(1)+","+y0.toFixed(1)+" "+pts+" "+X(2).toFixed(1)+","+y0.toFixed(1);
-  var g='<defs>'
-    +'<linearGradient id="gdn" gradientUnits="userSpaceOnUse" x1="0" y1="'+y0.toFixed(1)+'" x2="0" y2="'+H+'">'
-    +'<stop offset="0" stop-color="'+col.down+'" stop-opacity=".16"/><stop offset="1" stop-color="'+col.down+'" stop-opacity=".015"/></linearGradient>'
-    +'<linearGradient id="gup" gradientUnits="userSpaceOnUse" x1="0" y1="'+y0.toFixed(1)+'" x2="0" y2="'+pt+'">'
-    +'<stop offset="0" stop-color="'+col.up+'" stop-opacity=".12"/><stop offset="1" stop-color="'+col.up+'" stop-opacity=".015"/></linearGradient>'
-    +'<clipPath id="cb"><rect x="0" y="'+y0.toFixed(1)+'" width="'+W+'" height="'+Math.max(0,H-y0)+'"/></clipPath>'
-    +'<clipPath id="cg"><rect x="0" y="0" width="'+W+'" height="'+Math.max(0,y0)+'"/></clipPath>'
-    +'</defs>';
-  for(var v=Math.ceil(lo/step)*step;v<=hi;v+=step){
-    if(Math.abs(v)<step*.001)continue;
-    var gy=Yp(v).toFixed(1);
-    g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+gy+'" y2="'+gy+'" stroke="'+col.line+'" stroke-width="1" stroke-dasharray="2 4"/>';
-    if(axis)g+='<text x="'+(pl-9)+'" y="'+(Yp(v)+3.5).toFixed(1)+'" text-anchor="end" font-size="10" fill="'+col.muted+'">'+lbl(v)+'</text>';
+/* ---------- 민원인 안내 화면(guide.html) 연동 ---------- */
+var guideWin=null;
+function guideData(){
+  var m=model(null),Y=S.Y,was=0,now=0,rows=[],total=null;
+  var used=parts().filter(function(x){return m.part[x.p].m});
+  used.forEach(function(x){m.part[x.p].rows.forEach(function(r){if(r.on){was+=r.n;now+=r.paid}})});
+  var tone=function(v){return v>0?"up":v<0?"down":""},abs=function(v){return won(Math.abs(v))};
+
+  if(m.M){
+    var c=now-was;
+    rows.push({title:"매달 내는 보험료",
+      lines:[["월 평균",won(f10(was/m.M))+" → "+won(f10(now/m.M))],["원래 "+m.M+"개월분",won(was)],["조정 후 "+m.M+"개월분","− "+won(now)]],
+      v:c,amt:abs(c),word:c<0?"덜 냅니다":c>0?"더 냅니다":"차이 없음",cls:tone(c)});
+    used.forEach(function(x){
+      var q=m.part[x.p],v=q.due-q.paid,sure=has(x.c)&&K(x.y);
+      rows.push({title:(x.y+1)+"년 11월 정산",
+        cond:!has(x.c)?x.y+"년 소득이 신청 소득과 같다고 가정":x.y+"년 소득 "+man(sum(S.I[x.c]))+(sure?" 확정 기준":"으로 확정될 경우"),
+        lines:[["다시 계산한 1~12월 보험료",won(q.due)],["1~12월에 이미 낸 보험료","− "+won(q.paid)]],
+        v:v,amt:abs(v),word:v>0?(sure?"더 냅니다":"더 낼 예정"):v<0?(sure?"돌려받습니다":"돌려받을 예정"):"차이 없음",cls:tone(v)});
+    });
+
+    /* 위 금액들이 그대로 더해지고 빼져서 결과가 된다 */
+    var d=m.A-m.N,all=used.every(function(x){return has(x.c)&&K(x.y)});
+    var eq=rows.map(function(r,i){return{no:i+1,v:r.amt,cls:r.cls,n:r.v}}).filter(function(t){return t.n});
+    eq.sort(function(a,b){return ((b.n<0)===(d<0))-((a.n<0)===(d<0))});
+    eq.forEach(function(t,i){t.op=i===0?"":((t.n<0)===(d<0)?"+":"−")});
+    total={lead:d?"신청하지 않을 때보다":"신청해도",eq:d&&eq.length>1?eq:null,amt:d?abs(d):"총 부담이 같습니다",
+      tail:d?(d<0?"덜":"더")+" 내시게 "+(all?"됩니다":"될 예정입니다"):"",cls:tone(d),
+      note:"총 부담: 신청하지 않으면 "+won(m.N)+" / 신청하면 "+won(m.A)};
   }
-  [0,.5,1,1.5,2].forEach(function(f){
-    var x=X(f).toFixed(1);
-    if(f>0&&f<2)g+='<line x1="'+x+'" x2="'+x+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="'+col.line+'" stroke-width="1" stroke-dasharray="2 5"/>';
-    g+='<text x="'+x+'" y="'+(H-6)+'" text-anchor="'+(f===0?"start":f===2?"end":"middle")+'" font-size="10" fill="'+col.muted+'">'+Math.round(f*100)+'%</text>';
-  });
-  if(axis)g+='<text x="0" y="'+(pt-4)+'" font-size="9.5" fill="'+col.muted+'">만원</text>';
-  g+='<polygon points="'+poly+'" fill="url(#gdn)" clip-path="url(#cb)"/>';
-  g+='<polygon points="'+poly+'" fill="url(#gup)" clip-path="url(#cg)"/>';
-  g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y0.toFixed(1)+'" y2="'+y0.toFixed(1)+'" stroke="'+col.ink+'" stroke-width="1.2" opacity=".55"/>';
-  if(axis)g+='<text x="'+(pl-9)+'" y="'+(y0+3.5).toFixed(1)+'" text-anchor="end" font-size="10" font-weight="700" fill="'+col.ink2+'">0</text>';
-  if(be>0&&be<2){
-    var bx=X(be).toFixed(1);
-    g+='<line x1="'+bx+'" x2="'+bx+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="'+col.muted+'" stroke-width="1.2" stroke-dasharray="4 4"/>';
-    g+='<text x="'+(X(be)+(be>1.6?-5:5)).toFixed(1)+'" y="'+(pt+9)+'" text-anchor="'+(be>1.6?"end":"start")+'" font-size="10" font-weight="700" fill="'+col.muted+'" paint-order="stroke" stroke="'+col.card+'" stroke-width="3">손익분기 '+Math.round(be*100)+'%</text>';
-  }
-  g+='<polyline points="'+pts+'" fill="none" stroke="'+col.down+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#cb)"/>';
-  g+='<polyline points="'+pts+'" fill="none" stroke="'+col.up+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#cg)"/>';
-  var mx=X(1),my=Yp(m1);
-  g+='<line x1="'+mx.toFixed(1)+'" x2="'+mx.toFixed(1)+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="'+col.brand+'" stroke-width="1" opacity=".28"/>';
-  g+='<circle cx="'+mx.toFixed(1)+'" cy="'+my.toFixed(1)+'" r="5.5" fill="'+col.card+'" stroke="'+col.brand+'" stroke-width="2.5"/>';
-  var ly=my+(m1<0?-11:18);
-  if(ly<pt+11)ly=my+18;
-  if(ly>H-pb-2)ly=my-11;
-  g+='<text x="'+mx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="'+col.brand+'" paint-order="stroke" stroke="'+col.card+'" stroke-width="3">예상</text>';
-  s.innerHTML=g;
-}
+
+  var tips=["보험료를 깎아 주는 것이 아니라, 먼저 조정한 후, 다음 해 11월에 실제 소득으로 다시 정산합니다.",
+    "다음 해 11월에는 1~12월분 전체분에 대하여 모든 소득(사업·근로·이자·배당·연금·기타)을 합쳐 계산합니다.",
+    "신청 후 90일이 지났거나 정산 보험료가 부과된 뒤에는 취소가 불가합니다.",
+    "정산 보험료는 최대 12회까지 나눠 낼 수 있습니다."];
+
+  return{title:"건강보험료 소득조정 안내",
+    period:Y+"년 "+S.s+"~"+S.e+"월"+(S.ext?", "+(Y+1)+"년 1~"+S.ext+"월":""),
+    rows:rows,total:total,tips:tips,foot:"입력한 소득으로 계산한 참고 금액이며(재산보험료·경감 미반영) 실제 금액은 달라질 수 있습니다. 국민건강보험공단 1577-1000"}}
+function sendGuide(){
+  if(guideWin&&!guideWin.closed)guideWin.postMessage({kind:"siye-guide",data:guideData()},location.protocol==="file:"?"*":location.origin)}
+window.addEventListener("message",function(e){if(e.source===guideWin&&e.data&&e.data.kind==="siye-guide-ready")sendGuide()});
+$("guideBtn").addEventListener("click",function(){
+  guideWin=window.open("guide.html","siyeGuide");
+  if(!guideWin){toast("팝업이 차단됐습니다. 팝업을 허용해 주세요");return}
+  guideWin.focus();sendGuide();
+});
 
 /* ---------- toast ---------- */
 var toastTimer=null;
@@ -840,9 +850,10 @@ document.body.addEventListener("input",function(e){
   var el=e.target;
   if(el.dataset&&el.dataset.c){
     S.I[el.dataset.c][el.dataset.k]=Math.round(parseNum(el.value)*10000);
+    typed[el.dataset.c][el.dataset.k]=/\d/.test(el.value);
     if(!el.value.includes(".")){
       var p=el.value.length-(el.selectionStart||0);
-      el.value=fmtM(S.I[el.dataset.c][el.dataset.k]);
+      el.value=S.I[el.dataset.c][el.dataset.k]?fmtM(S.I[el.dataset.c][el.dataset.k]):typed[el.dataset.c][el.dataset.k]?"0":"";
       try{el.setSelectionRange(el.value.length-p,el.value.length-p)}catch(_){}
     }
   }else if(el.dataset&&el.dataset.ry){
@@ -861,7 +872,7 @@ function openReset(open){
 $("reset").addEventListener("click",function(){openReset($("rstBox").hidden)});
 $("rstNo").addEventListener("click",function(){openReset(false)});
 $("rstYes").addEventListener("click",function(){
-  S.I={b2:z(),b1:z(),ex:z(),nx:z()};S.s=1;S.e=12;S.ext=0;
+  S.I={b2:z(),b1:z(),ex:z(),cf:z(),nx:z()};S.s=1;S.e=12;S.ext=0;resetTyped();opened={};
   openReset(false);renderTop();calc();window.scrollTo({top:0});
   toast("입력을 비우고 새 상담을 시작했습니다");
 });
@@ -869,6 +880,9 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&!$("rstBox").hidden)openReset(false);
   if(e.key==="Escape"&&!$("sheet").hidden)closeSheet();
 });
+
+/* 월별 내역 펼침 상태 유지 */
+$("st").addEventListener("toggle",function(e){if(e.target.dataset.p)opened[e.target.dataset.p]=e.target.open},true);
 
 /* 민원인 안내문 복사 */
 function closeSheet(){$("sheet").hidden=true}
@@ -896,20 +910,8 @@ $("copy").addEventListener("click",function(){
   }else fallback();
 });
 
-/* redraw on resize */
-if(window.ResizeObserver){
-  var ro=new ResizeObserver(function(){if(!K())draw(breakeven())});
-  ro.observe($("sv"));
-}else{
-  window.addEventListener("resize",function(){if(!K())draw(breakeven())});
-}
-/* redraw when the system theme changes */
-try{
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(!K())draw(breakeven())});
-}catch(_){}
-
 /* go */
-renderTop();calc();
+resetTyped();renderTop();calc();
 })();
 </script>
 </body>
